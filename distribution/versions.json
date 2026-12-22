@@ -20,7 +20,7 @@
     },
     "signature": "204b2f4b74058575abccbc714bd714170425cf1bb13fc3ab855bc6857c51019e407d75e790a7843a96cb1cfdb7d3cd678748d5914ae16c3f873ba8f754f7d105"
   },
-  "catalog": "dbd99a80b1d91cf6937bea6cabebf7ad58a97d1f379a6347744774fe7a3c0f9d166e8bab882af842337703ac931fabe9c1c2666ca933914fc3e3bf05c9ae9e06",
+  "catalog": "0ef2e96674129e677b200f68f3998396b64b95fbdd555f6a7930cd4cce016640c16ba8b0df5ee2b0166fa8b458a933351f7f545673c54feae6ceb0f7b2f13105",
   "apps": [
     {
       "app": {
@@ -37,6 +37,22 @@
       "source": "1caa45770013beccbec380e247cfcee7cc49d850ee6b21acf6af8be1bed5f443",
       "commit": "e1c887dbb3737d8de7865b1611f76089a0369694",
       "signature": "e5aa7bed80a13b27a6996ad0a1314c08288af7a988e078523a5eedec1c464ca8252b79b8260596392c9a886b8a8556ac9e8bcfe788e802d3e52024e06af09b0a"
+    },
+    {
+      "app": {
+        "id": "media.quake",
+        "title": "Quake",
+        "version": "1.0.0",
+        "channel": "quake",
+        "size": 13068800,
+        "requires": "1.6.0",
+        "notes": "Версия для PekOS 1.6.0. Поддержка D2 Graphics и игры по локальной сети.",
+        "description": "Quake для D2 Graphics. Нужен ПК с 16 МиБ ОЗУ.",
+        "icon": "joy"
+      },
+      "source": "f8d8955c20284136aec9daa27647294bd975402d4f224177d7192859fb0164d0",
+      "commit": "79f02695761e747063094a664b125c80c8e0063a",
+      "signature": "d48ff846dada71a34184689c5f871e728a70ea1f0f145b11cd55b0c0be23e12c190d66b9d422b7aebad642b8cbff5f8d1c06156244524787972095b8feb35701"
     }
   ]
 }

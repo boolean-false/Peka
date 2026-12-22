@@ -1,5 +1,7 @@
 # Peka Media
 
+<img src="../platforms/voxelcore/peka_media/icon.png" align="left" width="56" alt="">
+
 Пак `peka_media` добавляет в мир физические носители. В обычной сборке есть DEV с инструментами и SRC с исходниками PekOS. Для установки Dev из каталога или с [Shared USB](DEVELOPMENT.md#поставить-инструменты) достаточно основного мода.
 
 ## Установка в VoxelCore

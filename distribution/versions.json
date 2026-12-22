@@ -1,8 +1,8 @@
 {
   "pekos": {
-    "version": "1.6.0",
-    "commit": "4dcfad9ee3b3a53b8bafc0a1a5481ee0d9f58b70",
-    "signature": "079ad5d5b92b64aa707b63eccfc7917916b447f5fbf815348ad913c25ce1fddcd41d26bc26e4781d9502090a508790e5fbbbd279c1be48012e1ffb2ef7c98007"
+    "version": "1.6.1",
+    "commit": "18faf087e001fcaa3064849afdd3709e1eac6017",
+    "signature": "b58d1713fbfd28e87ac96ceb1a577ca968c36fb00587776e1d2e4a1eb3b27bb8c077021975d82b09ebb99d4176d544ea4b2a9800952b3d14f6eb01dad2445d01"
   },
   "dev": {
     "version": "0.8.0",

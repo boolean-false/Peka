@@ -47,7 +47,7 @@ net forget "Peka Lab"
 | Принять копию файла | `net recv copy.txt` | `net send pc-1 notes.txt` |
 | Предложить файл для скачивания | `net serve bin/hello.d2` | `net fetch pc-1 demo.d2` |
 | Разрешить второму ПК посмотреть состояние первого | `net term /s pc-2` | `net term pc-1` |
-| Запустить [Quake по LAN](QUAKE.md#игра-по-локальной-сети) из `C:/GAMES` | `quake -listen 2 +map e1m1` | `quake +connect pc-1` |
+| Запустить [Quake по LAN](QUAKE.md#игра-по-локальной-сети) из `C:/apps/quake` | `quake -listen 2 +map e1m1` | `quake +connect pc-1` |
 
 В диагностической консоли `net term` доступны `ver`, `net`, `mem`, `df` и `ps`. Запустить программу на другом ПК через него нельзя. Для выхода наберите `exit`. Владелец может закрыть сеанс по Ctrl + C.
 

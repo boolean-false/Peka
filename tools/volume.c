@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "packed.h"
 
 static unsigned char *image;
 static unsigned size;
@@ -47,12 +48,39 @@ static int put(char *name, const char *path) {
 static int process(int argc, char **argv) {
     if (argc<2) return FS_INVALID;
     int create=atoi(argv[1]);
+    if (!strcmp(argv[1],"package")) {
+        unsigned data=0;
+        for (int i=2;i<argc;i+=3) {
+            if (i+2>=argc || strcmp(argv[i],"put")) return FS_INVALID;
+            FILE *src=fopen(argv[i+2],"rb");
+            if (!src) return FS_IO;
+            int n=file_size(src,PK_MAX);
+            fclose(src);
+            if (n<0) return n;
+            data+=(n+511)/512;
+            if (data>FS_LIMIT) return FS_FULL;
+        }
+        create=package_sectors(data);
+    }
     FILE *f=create?NULL:fopen("disk.img","rb");
     unsigned sectors=create;
     if (!create) {
         int n=file_size(f,FS_LIMIT*512);
-        if (n<FS_CHUNK*3 || n%512) return FS_INVALID;
+        if (n<512 || n%512) return FS_INVALID;
         size=n;
+        int packed=expand_image(f,&size);
+        if (packed<0) return packed;
+        if (argc==4 && !strcmp(argv[2],"expand")) {
+            fclose(f);
+            return 0;
+        }
+        if (packed) {
+            fclose(f);
+            if (argc!=4 || (strcmp(argv[2],"ls") && strcmp(argv[2],"get") && strcmp(argv[2],"capacity"))) return FS_RO;
+            f=fopen("out.bin","rb");
+            if (!f) return FS_IO;
+        }
+        if (size<FS_CHUNK*3) return FS_INVALID;
         for (int i=1;i<=2;i++) {
             FsIndex table;
             if (fseek(f,i*FS_CHUNK,SEEK_SET) || fread(&table,FS_CHUNK,1,f)!=1) return FS_IO;
@@ -72,6 +100,7 @@ static int process(int argc, char **argv) {
     for (int i=2;i+1<argc;i+=2) {
         char *op=argv[i], *path=argv[i+1];
         int id=fs_find(&disk,0,path);
+        if (!strcmp(op,"compress")) return compress_image(image,size);
         if (!strcmp(op,"put") && i+2<argc) {
             err=put(path,argv[i+2]);
             i++;

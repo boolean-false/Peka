@@ -4,7 +4,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from volume import volume
+from app_package import pack
 from doom_build import DEFAULT, build_port
 from project import ROOT, BUILD, archive_files
 from toolchain import build_compiler
@@ -31,7 +31,7 @@ def main():
         for src in (binary, port / "package.app", port / "icon.bmp", DEFAULT / "doom19s.zip", DEFAULT / "LICENSE.TXT",
                     port / "CONFIG.CFG", DEFAULT / "puff.h"):
             shutil.copyfile(src, folder / src.name)
-        volume(output / "doom.pek", medium="data", files=[(f.name, f) for f in sorted(folder.iterdir())])
+        pack(folder, output / "doom.pek")
     sources = {f"doom-src/{name}": DEFAULT / name for name in ("puff.h", "puff.c", "LICENSE.TXT")}
     for path in sorted(linux.iterdir()):
         if path.suffix in (".h", ".c"):
@@ -45,9 +45,9 @@ def main():
             if path.is_file() and not path.is_symlink() and not any(p.startswith(".") for p in path.relative_to(ROOT).parts):
                 sources[path.relative_to(ROOT).as_posix()] = path
     for name in ("doom_build", "doom_shareware",
-                 "project", "volume", "toolchain", "disk", "screen"):
+                 "app_package", "appinfo", "release", "signing", "project", "volume", "toolchain", "disk", "screen"):
         sources[f"tools/{name}.py"] = ROOT / f"tools/{name}.py"
-    for name in ("LICENSE", "core/VERSION", "core/vm/isa.lua", "docs/DOOM.md", "docs/D2CC.md", "tools/volume.c", "system/os/fs.c", "system/os/fs.h"):
+    for name in ("LICENSE", "core/VERSION", "core/vm/isa.lua", "docs/DOOM.md", "docs/D2CC.md", "tools/volume.c", "tools/packed.h", "system/os/packed.h", "system/os/pack.h", "system/os/fs.c", "system/os/fs.h"):
         sources[name] = ROOT / name
     archive_files(output / "source.zip", sources)
 

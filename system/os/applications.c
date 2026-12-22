@@ -127,7 +127,7 @@ int app_installed(UpdateInfo *u) {
 
 static int metadata(int fd,Bundle *app) {
     unsigned revision=0;
-    int rc=d2_request(D2_IMAGE,fd,32768,D2_IMAGE_MOUNT,&revision,0,sizeof(revision));
+    int rc=d2_request(D2_IMAGE,fd,FS_LIMIT,D2_IMAGE_MOUNT,&revision,0,sizeof(revision));
     if (rc) return rc==FS_INVALID?UP_PACKAGE:rc;
     char text[APP_METADATA]="/package.app";
     int n=d2_request(D2_IMAGE,fd,0,D2_IMAGE_READ,text,sizeof("/package.app"),sizeof(text));

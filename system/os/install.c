@@ -37,8 +37,17 @@ int main(void) {
         if (result<0) puts(problem(result));
         return result?1:0;
     }
-    struct stat s;
-    if (!stat("A:/dev.pek",&s)) return shell_stream("C:/bin/update.d2","--install A:/dev.pek")?1:0;
+    d2_dirent e;
+    char package[LINE]={0};
+    int cursor=0;
+    while ((cursor=d2_next("A:/",cursor,&e))>0) {
+        int len=strlen(e.name);
+        if (e.type!=FS_FILE || len<=4 || strcasecmp(e.name+len-4,".pek")) continue;
+        if (*package) { puts("Укажите пакет: install A:/name.pek"); return 1; }
+        snprintf(package,sizeof(package),"--install A:/%s",e.name);
+    }
+    if (cursor<0) { puts(problem(cursor)); return 1; }
+    if (*package) return shell_stream("C:/bin/update.d2",package)?1:0;
 #endif
     int err=d2_disk_info(A,&src);
     if (!err) err=d2_disk_info(C,&dst);

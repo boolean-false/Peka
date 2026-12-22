@@ -11,7 +11,7 @@
 #include <unistd.h>
 #include <sys/stat.h>
 
-enum { PART=512*1024, PARTS=32, INDEX_SIZE=16384 };
+enum { PART=512*1024, PARTS=FS_LIMIT*512/PART, INDEX_SIZE=16384 };
 
 typedef struct {
     unsigned size;
@@ -19,7 +19,7 @@ typedef struct {
 } Part;
 
 static Part parts[PARTS];
-static unsigned count;
+static unsigned count,unpacked;
 static int flat;
 static unsigned char *block;
 static char cache[80];
@@ -75,6 +75,28 @@ static int app_description(const pek_json *nodes) {
     return 0;
 }
 
+/* У крупных пакетов 256 хешей в Base64 помещаются в подписанные 16 КиБ. */
+static int compact_parts(const char *s,unsigned size) {
+    static const char alphabet[]="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    count=(size+PART-1)/PART;
+    unsigned bytes=count*32,bits=0,value=0,pos=0;
+    if (strlen(s)!=4*((bytes+2)/3)) return 0;
+    for (unsigned i=0;i<count;i++) parts[i].size=i+1<count?PART:size-i*PART;
+    while (pos<bytes) {
+        if (!*s) return 0;
+        const char *digit=strchr(alphabet,*s++);
+        if (!digit) return 0;
+        value=(value<<6)|(digit-alphabet);
+        bits+=6;
+        if (bits>=8) {
+            bits-=8;
+            parts[pos/32].hash[pos%32]=(unsigned char)(value>>bits);
+            pos++;
+        }
+    }
+    return !(value&((1u<<bits)-1)) && !strcmp(s,bits==4?"==":bits==2?"=":"");
+}
+
 static int parse_index(char *s,unsigned length,int machine) {
     unsigned char key[32],digest[32];
     int app=progress->app;
@@ -104,11 +126,17 @@ static int parse_index(char *s,unsigned length,int machine) {
     const pek_json *list=pek_get(image,"parts");
     unsigned left=pek_count(image,"size");
     const char *hash=pek_text(image,"sha256");
-    if (left<FS_FIRST*512 || left>PARTS*PART || left%512 || !decode(hash,digest) ||
-        strcmp(pek_text(image,"name"),app?"app.pek":"install.img") || !list || list->type!='[') return UP_DATA;
+    if (left<(app?512:FS_FIRST*512) || left>(app?PARTS:32)*PART || left%512 || !decode(hash,digest) ||
+        strcmp(pek_text(image,"name"),app?"app.pek":"install.img")) return UP_DATA;
     progress->size=left;
+    unpacked=app && pek_get(image,"unpacked")?pek_count(image,"unpacked"):left;
+    if (unpacked<FS_FIRST*512 || unpacked>FS_LIMIT*512 || unpacked<left || unpacked%512) return UP_DATA;
     count=0;
-    for (const pek_json *p=list+1;p<list->after;p=p->after) {
+    if (!list) {
+        if (!app || !compact_parts(pek_text(image,"hashes"),left)) return UP_DATA;
+        left=0;
+    } else if (list->type!='[') return UP_DATA;
+    else for (const pek_json *p=list+1;p<list->after;p=p->after) {
         char name[24];
         snprintf(name,sizeof(name),app?"app-%02u.part":"install-%02u.part",count);
         unsigned size=left>PART?PART:left;
@@ -266,12 +294,12 @@ static int upgrade(d2_drive *disk,int accepted) {
     if (!found && errno!=ENOENT) return -errno;
     if (found && ((unsigned)s.st_size>progress->size || !(s.st_mode&0100000))) return FS_INVALID;
     unsigned loaded=found?s.st_size:0;
-    if (disk->free_bytes<2*progress->size-loaded) return FS_FULL;
+    if (disk->free_bytes<progress->size-loaded+unpacked) return FS_FULL;
     if (!found && !disk->free_entries) return FS_CATALOG;
     if (!accepted && update_status(UP_AVAILABLE,0)) return UP_STOP;
     d2_drive current;
     if (d2_disk_info(C,&current) || current.generation!=disk->generation) return FS_CHANGED;
-    if (current.free_bytes<2*progress->size-loaded) return FS_FULL;
+    if (current.free_bytes<progress->size-loaded+unpacked) return FS_FULL;
     if (!block) block=malloc(PART+1);
     if (!block) return -12;
     int fd=open(cache,found?O_RDWR:O_RDWR|O_CREAT|O_EXCL);

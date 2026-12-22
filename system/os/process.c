@@ -89,6 +89,7 @@ static int commit(Handle *f) {
 
 static int release(Handle *f,int normal) {
     int err=normal?commit(f):0;
+    if (f->image) free(f->image->packed);
     free(f->image);
     free(f->data);
     memset(f,0,sizeof(*f));
@@ -228,7 +229,7 @@ static int read_image(Process *p,d2_mailbox *mail,unsigned *reply) {
             unsigned revision=src->table.header.revision;
             err=send_data(mail,reply,&revision,sizeof(revision));
         }
-        if (err) free(src);
+        if (err) { free(src->packed); free(src); }
         else f->image=src;
         return err;
     }

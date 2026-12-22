@@ -159,7 +159,7 @@ def programs(compile_guest):
                 (*flags, "-Isystem/dev/compat", "-Icore/lua/src", "-Ibuild/dev"))
     make = build("make", [DEV / "make.c", DEV / "object.c"], 1048576, 131072, flags=flags)
     disk = build("mkdisk", [DEV / "mkdisk.c", DEV / "object.c", ROOT / "system/os/fs.c", ROOT / "system/os/bundle.c"],
-                 4194304, 196608, [ROOT / "system/os/fs.h", ROOT / "system/os/bundle.h"], (*flags, "-DD2_DISK_IMAGE"))
+                 4194304, 196608, [ROOT / "system/os/fs.h", ROOT / "system/os/bundle.h", ROOT / "system/os/pack.h", ROOT / "system/os/packed.h"], (*flags, "-DD2_DISK_IMAGE"))
     return cc, ld, lua, make, disk
 
 
@@ -169,7 +169,11 @@ def disk(name, files):
     names = "\n".join(name for name, _ in files)
     if (not index.is_file() or index.read_text(encoding="utf-8") != names or
             changed(target, [driver(), Path(__file__), ROOT / "tools/volume.py", *(f for _, f in files)])):
-        volume(target, medium="data", files=files)
+        if target.suffix == ".pek":
+            from app_package import package
+            package(target, files)
+        else:
+            volume(target, medium="data", files=files)
         index.write_text(names, encoding="utf-8")
     return target
 

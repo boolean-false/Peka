@@ -8,10 +8,46 @@ _Static_assert(sizeof(FsIndex)==FS_PAGES*FS_CHUNK && sizeof(FsEntry)==128, "D2FS
 _Static_assert(sizeof(d2_boot_record)==SECTOR, "D2B1");
 
 #if !defined(D2_NATIVE) && !defined(D2_DISK_IMAGE)
+#include "packed.h"
+#include <stdlib.h>
+
+typedef struct PackedCache {
+    PackedIndex index;
+    unsigned current;
+    unsigned char input[PK_BLOCK],data[PK_BLOCK];
+} PackedCache;
+
+static int packed_read(Volume *v,unsigned pos,unsigned bytes,unsigned char *dst) {
+    PackedCache *cache=v->packed;
+    PackedIndex *idx=&cache->index;
+    if (pos>idx->bytes || bytes>idx->bytes-pos) return FS_IO;
+    while (bytes) {
+        unsigned i=pos/PK_BLOCK;
+        if (cache->current!=i+1) {
+            unsigned start=packed_start(idx,i),len=idx->entry[i].end-start;
+            unsigned n=idx->bytes-i*PK_BLOCK;
+            if (n>PK_BLOCK) n=PK_BLOCK;
+            cache->current=0;
+            int got=fs_read(v->backing,v->file,start,cache->input,len);
+            if (got<0) return got;
+            if ((unsigned)got!=len || !packed_decode(cache->data,n,cache->input,len,idx->entry[i].check)) return FS_IO;
+            cache->current=i+1;
+        }
+        unsigned offset=pos%PK_BLOCK,n=PK_BLOCK-offset;
+        if (n>bytes) n=bytes;
+        memcpy(dst,cache->data+offset,n);
+        dst+=n;
+        pos+=n;
+        bytes-=n;
+    }
+    return 0;
+}
+
 int fs_io(Volume *v, int op, unsigned sector, unsigned count, void *data) {
     if (v->backing) {
         if (op!=D2_DISK_READ) return FS_RO;
         if (sector>v->disk.value || count>v->disk.value-sector) return FS_IO;
+        if (v->packed) return packed_read(v,sector*SECTOR,count*SECTOR,data);
         int n=fs_read(v->backing,v->file,sector*SECTOR,data,count*SECTOR);
         return n<0?n:n==(int)(count*SECTOR)?0:FS_IO;
     }
@@ -107,7 +143,8 @@ static int mark(unsigned *map,unsigned first,unsigned count) {
 
 static int read_pages(Volume *v, int bank) {
     FsHeader *h=&v->table.header;
-    if (fs_capacity(&v->table)!=v->disk.value || (h->revision&1)!=(unsigned)bank) return 0;
+    unsigned capacity=fs_capacity(&v->table);
+    if (!capacity || (capacity!=v->disk.value && !(v->backing && v->disk.value==FS_LIMIT)) || (h->revision&1)!=(unsigned)bank) return 0;
     for (unsigned i=0;i<sizeof(h->reserved)/sizeof(unsigned);i++) if (h->reserved[i]) return 0;
     if (h->boot_start) {
         d2_boot_record r;
@@ -168,6 +205,7 @@ static int valid(Volume *v, int bank) {
 static int setup(Volume *v, const d2_device *device) {
     v->online=0;
     v->backing=NULL;
+    v->packed=NULL;
     if (device->value<=FS_FIRST || device->value>FS_LIMIT) return FS_INVALID;
     v->previous=NULL;
     v->disk=*device;
@@ -214,10 +252,27 @@ int fs_image(Volume *v,Volume *source,int file,unsigned sectors) {
     if (!e || e->type!=FS_FILE || e->size%SECTOR || e->size>sectors*SECTOR) return FS_INVALID;
     v->backing=source;
     v->file=file;
+    unsigned stored=e->size;
+    if (sectors==FS_LIMIT) {
+        unsigned head[2];
+        if (fs_read(source,file,0,head,8)!=8) return FS_INVALID;
+        if (head[0]==PK_MAGIC) {
+            if (head[1]>PK_MAX) return FS_INVALID;
+            PackedCache *cache=malloc(sizeof(*cache));
+            if (!cache) return FS_KERNEL_MEMORY;
+            v->packed=cache;
+            cache->current=0;
+            unsigned header=8+8*packed_count(head[1]);
+            if (fs_read(source,file,0,&cache->index,header)!=(int)header ||
+                cache->index.bytes!=head[1] || !packed_valid(&cache->index,stored)) return FS_INVALID;
+            stored=head[1];
+        }
+    }
     err=mount_index(v);
     if (err) return err;
     /* В конце файла могут отсутствовать только свободные секторы */
-    if (!fits(&v->table,e->size/SECTOR)) return FS_INVALID;
+    v->disk.value=v->table.header.sectors;
+    if (stored>v->disk.value*SECTOR || !fits(&v->table,stored/SECTOR)) return FS_INVALID;
     d2_boot_record record;
     err=fs_io(v,D2_DISK_READ,0,1,&record);
     if (err) return err;

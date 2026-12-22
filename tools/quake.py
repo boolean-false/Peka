@@ -299,13 +299,9 @@ def main():
         if f.read(4) != b"PACK":
             raise SystemExit("Неверная сигнатура файла PAK")
     if args.action in ("disk","hdd"):
-        from volume import volume
+        from media import game_disk
         disk = BUILD / "quake.img"
-        volume(disk, medium="data32", files=[
-            ("GAMES/QUAKE.D2", image),
-            ("GAMES/QUAKE.APP", ROOT / "ports/quake/quake.app"),
-            ("GAMES/QUAKE.BMP", ROOT / "ports/quake/icon.bmp"),
-            ("GAMES/ID1/PAK0.PAK", args.pak)])
+        game_disk("quake", disk, image, [("id1/pak0.pak", args.pak)])
         if args.action=="hdd":
             hdd(args,disk,frames)
         return

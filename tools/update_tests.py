@@ -50,7 +50,9 @@ def earlier_dev(disk, site, folder):
     volume(app, action="get", name="package.app", output=meta)
     version = release.version("dev")
     meta.write_bytes(meta.read_bytes().replace(f"version={version}".encode(), b"version=0.0.1"))
+    volume(app, action="expand")
     volume(app, files=[("package.app",meta)])
+    volume(app, action="compress")
     volume(disk, files=[("first.pek",app)])
 
 
@@ -182,7 +184,7 @@ def catalogs(folder, owner, urls):
         channel = address if flat else address+"/test"
         (program/"package.app").write_text(
             f"entry=time.d2\ntitle=Time\nid={name}.test\nversion={number}\nauthor={name}\n"
-            f"requires=pekos>=1.4.0\nupdate={channel}\n", encoding="utf-8")
+            f"requires=pekos>=1.6.0\nupdate={channel}\n", encoding="utf-8")
         (program/"data").write_text(number, encoding="utf-8")
         if number=="1.1.0":
             (program/"custom.ini").write_text("theme=light", encoding="utf-8")

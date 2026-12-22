@@ -63,7 +63,7 @@ static int terminal(int stage) {
         puts(info.local?"Установить на C:?   Y / Esc":"Загрузить и установить на C:?   Y / Esc");
         if (!d2_yes(d2_request(D2_TTY,D2_MORE,0,0,NULL,0,0))) return UP_STOP;
         break;
-    case UP_DOWNLOAD: printf("Загрузка   %u%%\n",100*info.done/info.size); break;
+    case UP_DOWNLOAD: printf("Загрузка   %u%%\n",(unsigned)(100.0*info.done/info.size)); break;
     case UP_VERIFY: puts("Проверка образа"); break;
     case UP_INSTALL: puts("Установка"); break;
     case UP_FILE: if (info.done<=6) puts(info.file); break;

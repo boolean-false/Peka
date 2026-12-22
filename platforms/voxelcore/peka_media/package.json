@@ -1,7 +1,7 @@
 {
     "id": "peka_media",
     "title": "Peka Media",
-    "version": "0.7.0",
+    "version": "0.8.0",
     "creator": "Dagger",
     "description": "Диски с инструментами, исходниками PekOS и играми",
     "dependencies": [

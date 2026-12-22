@@ -38,6 +38,7 @@ typedef struct Volume {
     d2_device disk;
     int online;
     struct Volume *backing;
+    struct PackedCache *packed;
     int file;
     FsIndex table;
     const FsIndex *previous;

@@ -4,12 +4,21 @@
 #include <d2_os.h>
 #include <fcntl.h>
 #include <unistd.h>
-static char temp[512];
+static char temp[512],scratch[256];
+static int raw_fd=-1;
+
+static void discard_raw(void) {
+    if (raw_fd<0) return;
+    close(raw_fd);
+    raw_fd=-1;
+    remove(scratch);
+}
 static int output_fd=-1;
 #endif
 
 void fail(const char *format,...) {
 #ifdef D2_GUEST
+    discard_raw();
     if (output_fd>=0) {
         close(output_fd);
         remove(temp);
@@ -101,7 +110,15 @@ int begin_output(const char *path) {
     return fd;
 }
 
+int repack_output(const char *path) {
+    strcpy(scratch,temp);
+    raw_fd=output_fd;
+    output_fd=-1;
+    return begin_output(path);
+}
+
 void finish_output(const char *path) {
+    discard_raw();
     int err=close(output_fd);
     output_fd=-1;
     if (err) { remove(temp); fail("Не записать %s",path); }

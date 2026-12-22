@@ -1,5 +1,6 @@
 """Пакеты программ PekOS и статические каталоги авторов."""
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -73,7 +74,7 @@ def metadata(data, online=False):
         version(obj["version"])
     if "requires" in obj:
         if not obj["requires"].startswith("pekos>="):
-            raise ValueError("Укажите requires=pekos>=1.4.0 или более новую версию")
+            raise ValueError("Укажите requires=pekos>=1.6.0 или более новую версию")
         obj["requires"] = version(obj["requires"][7:])
     if "update" in obj:
         if missing(obj, ("id", "version")):
@@ -118,12 +119,20 @@ def pack(folder, target):
         raise ValueError("Точка входа должна указывать на программу D2IR или исходник Lua")
     if app.get("icon") and app["icon"].lower() not in names:
         raise ValueError("Нет указанного значка")
-    volume(target, medium="data", files=files)
+    package(target, files)
+
+
+def package(target, files):
+    volume(target, medium="package", files=files)
+    size = target.stat().st_size
+    volume(target, action="compress")
+    print(f"{target.name}   {size} -> {target.stat().st_size} байт")
 
 
 def info(image, notes="", flat=False, out=None):
     raw = image.read_bytes()
-    if not 96*512 <= len(raw) <= 16*1024**2 or len(raw)%512 or any(raw[:512]):
+    packed = raw.startswith(b"PKZ1")
+    if not 512 <= len(raw) <= 128*1024**2 or len(raw)%512 or (not packed and any(raw[:512])):
         raise ValueError(f"Неверный размер или загрузочный сектор {image}")
     with tempfile.TemporaryDirectory() as work:
         path = Path(work) / "file"
@@ -136,10 +145,18 @@ def info(image, notes="", flat=False, out=None):
     if out:
         out = out if flat else out / app["version"]
         out.mkdir(parents=True, exist_ok=True)
+    image = release.parts(raw, "app.pek", out)
+    if (packed or len(image["parts"])>32) and tuple(map(int,app["requires"].split("."))) < (1,6,0):
+        raise ValueError("Для этого пакета укажите requires=pekos>=1.6.0 в package.app")
+    if packed:
+        image["unpacked"] = int.from_bytes(raw[4:8], "little")
+    if packed or len(image["parts"]) > 32:
+        hashes = b"".join(bytes.fromhex(p["sha256"]) for p in image.pop("parts"))
+        image["hashes"] = base64.b64encode(hashes).decode()
     return dict(format=1, product="app", id=app["id"], title=app["title"], author=app["author"],
                 version=app["version"], entry=app["entry"], update=app["update"],
                 requires={"pekos": app["requires"]}, notes=field(notes, 160, False),
-                layout="flat" if flat else "version", image=release.parts(raw, "app.pek", out))
+                layout="flat" if flat else "version", image=image)
 
 
 def encoded(data):

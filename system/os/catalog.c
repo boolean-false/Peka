@@ -108,7 +108,7 @@ static int read_entry(UpdateInfo *u,const Source *s,const pek_json *app) {
     if (!bundle_id(id) || !bundle_id(channel) || bundle_version(version)<0 ||
         bundle_version(minimum)<0 || (!strncmp(id,"peka.",5) && s->kind!=OFFICIAL)) return UP_DATA;
     u->size=pek_count(app,"size");
-    if (u->size<FS_FIRST*512 || u->size>16*1024*1024 || u->size%512 ||
+    if (u->size<512 || u->size>FS_LIMIT*512 || u->size%512 ||
         !update_field(u->title,sizeof(u->title),pek_text(app,"title")) || !*u->title ||
         !update_field(u->description,sizeof(u->description),pek_text(app,"description")) ||
         !update_field(u->icon,sizeof(u->icon),pek_text(app,"icon")) ||

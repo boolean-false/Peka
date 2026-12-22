@@ -1,6 +1,7 @@
 /* Образ собирается во временном файле без доступа к блочным устройствам */
 #include "args.h"
 #include "../os/fs.h"
+#include "../os/pack.h"
 #include "../os/bundle.h"
 #include <unistd.h>
 
@@ -47,6 +48,8 @@ static int entry(char *target,const char *path,int flags) {
     return err?err:id;
 }
 
+static unsigned data_sectors;
+
 static void collect(const char *folder,const char *prefix,const char *out,Buffer *files,int depth) {
     if (depth>16) fail("Слишком много вложенных папок в %s",folder);
     d2_dirent e;
@@ -59,6 +62,8 @@ static void collect(const char *folder,const char *prefix,const char *out,Buffer
         if (e.type==FS_DIR) collect(path,target,out,files,depth+1);
         else {
             if (same_file(out,path)) fail("Выход совпадает с исходным файлом");
+            data_sectors+=(e.size+511)/512;
+            if (data_sectors>FS_LIMIT) fail("Пакет больше 128 МиБ");
             put(files,target,strlen(target)+1);
             put(files,path,strlen(path)+1);
         }
@@ -66,13 +71,41 @@ static void collect(const char *folder,const char *prefix,const char *out,Buffer
     if (next<0) fail("Не прочитать каталог %s",folder);
 }
 
+static void compress_package(const char *out) {
+    static PackedIndex index;
+    static Byte data[PK_BLOCK],block[2*PK_BLOCK];
+    int bytes=lseek(image,0,SEEK_END);
+    if (bytes<FS_FIRST*512 || bytes>PK_MAX || lseek(image,0,SEEK_SET)) fail("Неверный размер пакета");
+    index.magic=PK_MAGIC;
+    index.bytes=bytes;
+    int target=repack_output(out);
+    unsigned header=packed_start(&index,0),pos=header;
+    if (write(target,&index,header)!=(int)header) fail("Нет места для оглавления");
+    for (unsigned i=0;i<packed_count(index.bytes);i++) {
+        unsigned n=index.bytes-i*PK_BLOCK;
+        if (n>PK_BLOCK) n=PK_BLOCK;
+        if (read(image,data,n)!=(int)n) fail("Не прочитать образ");
+        unsigned len=packed_encode(data,n,block);
+        if (len>=n) len=n;
+        if (write(target,len==n?data:block,len)!=(int)len) fail("Не записать блок");
+        pos+=len;
+        index.entry[i].end=pos;
+        index.entry[i].check=packed_sum(data,n);
+    }
+    int pad=(512-pos%512)%512;
+    memset(block,0,pad);
+    if (pos+pad>PK_MAX || (pad && write(target,block,pad)!=pad) ||
+        lseek(target,0,SEEK_SET) || write(target,&index,header)!=(int)header)
+        fail("Не завершить пакет");
+}
+
 static void package(const char *folder,const char *out) {
     Bundle app;
     if (bundle_read(&app,folder)) fail("Проверьте package.app в %s",folder);
     Buffer files={0};
     collect(folder,"",out,&files,0);
-    image=begin_output(out);
-    sectors=32768;
+    image=begin_output("C:/temp/package.pek");
+    sectors=package_sectors(data_sectors);
     d2_device d={.value=sectors,.caps=D2_DISK_WRITABLE|D2_DISK_READABLE};
     if (fs_format(&disk,&d)) fail("Не создать D2FS");
     fs_begin(&draft,&disk);
@@ -88,6 +121,7 @@ static void package(const char *folder,const char *out) {
         fail("Проверьте программу %s",app.entry);
     if (app.icon[0] && fs_find(&draft,0,app.icon)<1) fail("Нет значка %s",app.icon);
     if (fs_commit(&disk,&draft,0) || fs_mount(&disk,&d)) fail("Не проверить пакет");
+    compress_package(out);
     finish_output(out);
     printf("Собран %s   %s %s\n",out,app.title,app.version);
 }

@@ -3,7 +3,7 @@ local saved
 return function(reload,pc,command,input,wait,shoot,test,profile)
     assert(not next(pc.resources) and pc.bus.drive.value==0)
     local base=pc.system.bytes
-    command("cd games","C:/games>")
+    command("cd C:/apps/doom","C:/apps/doom>")
     if reload then command("dir","doomsav0.dsg") end
     local function ammo()
         local value
@@ -82,7 +82,7 @@ return function(reload,pc,command,input,wait,shoot,test,profile)
         wait("Возврат в оболочку",function() return pc.textMode and pc.width==640 end,10)
         assert(pc.system.bytes==base and not pc.sound.song)
         if profile then return end
-        command("cls","C:/games>")
+        command("cls","C:/apps/doom>")
         command("dir","doomsav0.dsg")
         shoot("os-files")
     end

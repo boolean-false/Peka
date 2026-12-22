@@ -362,14 +362,10 @@ def main():
     with source_tree(args.source.resolve()) as src:
         cc = build_compiler()
         if args.command == "disk":
-            from volume import volume
+            from media import game_disk
             image = build_port(cc, src, args.opt, "disk")
-            volume(args.output, medium="data", files=[
-                ("GAMES/DOOM.D2", image),
-                ("GAMES/DOOM.APP", ROOT / "ports/doom/doom.app"),
-                ("GAMES/DOOM.BMP", ROOT / "ports/doom/icon.bmp"),
-                ("GAMES/DOOM1.WAD", args.wad),
-                ("GAMES/CONFIG.CFG", ROOT / "ports/doom/CONFIG.CFG")])
+            game_disk("doom", args.output, image, [("doom1.wad", args.wad),
+                                                 ("config.cfg", ROOT / "ports/doom/CONFIG.CFG")])
             print(f"Для установки с диска   task os -- --data {args.output}")
         elif args.command == "play":
             image = build_port(cc, src, args.opt, "title" if args.title else "live")

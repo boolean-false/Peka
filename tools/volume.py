@@ -20,7 +20,7 @@ ERRORS = {2: "нет файла", 5: "ошибка чтения или запи�
 def driver():
     target = BUILD / ("volume.exe" if os.name == "nt" else "volume")
     sources = [ROOT / "tools/volume.c", ROOT / "system/os/fs.c"]
-    inputs = [*sources, ROOT / "system/os/fs.h", ROOT / "core/sdk/d2_vm.h", ROOT / "computer/sdk/d2.h",
+    inputs = [*sources, ROOT / "tools/packed.h", ROOT / "system/os/packed.h", ROOT / "system/os/pack.h", ROOT / "system/os/fs.h", ROOT / "core/sdk/d2_vm.h", ROOT / "computer/sdk/d2.h",
               ROOT / "computer/sdk/include/d2_boot.h", ROOT / "computer/sdk/include/d2_devices.h"]
     BUILD.mkdir(exist_ok=True)
     if not target.is_file() or any(p.stat().st_mtime_ns > target.stat().st_mtime_ns for p in inputs):
@@ -30,7 +30,7 @@ def driver():
 
 
 def volume(image, *, medium=None, files=(), boot=None, tools=(), managed=(), directories=(), action=None, name="", output=None):
-    command = [driver(), str(CAPACITY[medium] if medium else 0)]
+    command = [driver(), "package" if medium=="package" else str(CAPACITY[medium] if medium else 0)]
     with tempfile.TemporaryDirectory(dir=BUILD) as folder:
         disk = Path(folder) / "disk.img"
         if not medium:
@@ -60,6 +60,16 @@ def volume(image, *, medium=None, files=(), boot=None, tools=(), managed=(), dir
             return tuple(map(int, result.stdout.split()))
         if action == "ls":
             return result.stdout.decode("utf-8")
+        if action == "expand":
+            expanded = disk.parent / "out.bin"
+            if expanded.exists():
+                shutil.copyfile(expanded, image)
+            return
+        if action == "compress":
+            packed = disk.parent / "out.bin"
+            if packed.stat().st_size < image.stat().st_size:
+                os.replace(packed, image)
+            return
         if action == "get":
             if output.resolve() == image.resolve():
                 raise SystemExit("Нельзя перезаписать образ его содержимым")

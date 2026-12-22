@@ -1,6 +1,6 @@
 -- Отдельный короткий путь через установщик, HDD и монитор
 return function(pc,command,input,wait,shoot,test,click,panel,profile)
-    command("cd games","C:/games>")
+    command("cd C:/apps/quake","C:/apps/quake>")
     local desk=os.getenv("D2_QUAKE")=="desk"
     local menu=os.getenv("D2_MENU")=="yes"
     local session=os.getenv("D2_SESSION")=="yes"
@@ -156,6 +156,6 @@ return function(pc,command,input,wait,shoot,test,click,panel,profile)
         assert(not pc.system.slots[4] and not pc.system.slots[3])
         print("D2_OK",menu and "PekOS, Файлы, новая игра и выход" or "PekOS, часы, Quake, возврат к окнам и выход в консоль")
     end
-    command("dir id1","PAK0.PAK")
+    command("dir id1","pak0.pak")
     print("D2_OK","Выход из Quake, освобождение памяти и стереопотока")
 end

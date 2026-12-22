@@ -33,6 +33,7 @@ void read_input(Input *in,const char *path);
 void publish(const char *path,const void *data,unsigned bytes);
 #ifdef D2_GUEST
 int begin_output(const char *path);
+int repack_output(const char *path);
 void finish_output(const char *path);
 #endif
 int source_kind(const char *path);

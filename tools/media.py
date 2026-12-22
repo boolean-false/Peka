@@ -9,9 +9,24 @@ import tempfile
 
 from project import ROOT, BUILD, archive_pack, tests
 from volume import CAPACITY, volume
-from system import guest_compiler, media_setup
+from app_package import package
 
 PACK = BUILD / "content" / "peka_media"
+
+
+def game_disk(name, image, binary, resources):
+    port = ROOT / "ports" / name
+    meta = port / ("local.app" if name == "doom" else "package.app")
+    target = image.with_suffix(".pek")
+    if target == image:
+        raise ValueError("Для дискеты укажите расширение .img")
+    package(target, [("package.app", meta), (name+".d2", binary),
+                     ("icon.bmp", port/"icon.bmp"), ("copying.txt", ROOT/"ports/COPYING"), *resources])
+    with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
+        setup = Path(tmp)/"setup.bat"
+        setup.write_text(f"@C:/bin/update.d2 --install A:/{name}.pek\n", encoding="utf-8")
+        volume(image, medium="data32" if name=="quake" else "data",
+               files=[(name+".pek", target), ("setup.bat", setup)])
 
 
 def check(image, medium, program, resource):
@@ -20,11 +35,14 @@ def check(image, medium, program, resource):
     size = image.stat().st_size
     if not 0 < size <= CAPACITY[medium]*512 or size % 512:
         raise SystemExit(f"Неверный размер образа {image}")
-    listing = volume(image, action="ls")
-    files = {line.split(maxsplit=1)[1].replace("\\", "/").upper() for line in listing.splitlines()}
-    for name in (program + ".D2", program + ".APP", program + ".BMP", resource):
-        if "/GAMES/" + name not in files:
-            raise SystemExit(f"На диске {image} нет GAMES/{name}")
+    with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
+        path = Path(tmp)/"app.pek"
+        volume(image, action="get", name=program+".pek", output=path)
+        files = {line.split(maxsplit=1)[1].replace("\\", "/").upper()
+                 for line in volume(path, action="ls").splitlines()}
+        for name in (program+".D2", "PACKAGE.APP", "ICON.BMP", resource):
+            if "/"+name not in files:
+                raise SystemExit(f"В пакете {program} нет {name}")
 
 
 def template(folder, games):
@@ -58,8 +76,6 @@ def build(args):
             games[name] = image or BUILD / (name+".img")
             check(games[name], medium, name.upper(), resource)
     images = development.disks(*development.build())
-    if games:
-        setup = media_setup(guest_compiler())
     PACK.parent.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
         stage = Path(tmp) / PACK.name
@@ -72,16 +88,16 @@ def build(args):
             shutil.copyfile(source, image)
             readme = Path(tmp) / "README.TXT"
             lan = ("\nПодключите обе M1 к одной сети Wi-Fi или Ethernet.\n"
-                   "На первом ПК в C:/GAMES выполните NET, запомните имя.\n"
+                   "На первом ПК в C:/apps/quake выполните NET, запомните имя.\n"
                    "Запустите QUAKE -listen 2 +map e1m1 и дождитесь карты.\n"
-                   "На втором ПК в C:/GAMES введите QUAKE +connect pc-1,\n"
+                   "На втором ПК в C:/apps/quake введите QUAKE +connect pc-1,\n"
                    "заменив pc-1 именем первого ПК. Интернет не нужен.\n") if game=="quake" else ""
             readme.write_text(f"{game.capitalize()} для PekOS\n\n"
-                              "Откройте SETUP.D2 или наберите A:/SETUP в терминале.\n"
-                              "Нажмите Enter для установки в обычную папку, затем Y.\n"
-                              f"Для запуска откройте C:/GAMES/{game.upper()}.D2.\n"
+                              "Откройте setup.bat или наберите A:/SETUP в терминале.\n"
+                              "Подтвердите установку клавишей Y.\n"
+                              f"Для запуска откройте C:/apps/{game}/{game}.d2.\n"
                               "Исходные файлы остаются на дискете.\n"+lan, encoding="utf-8")
-            volume(image, files=[("SETUP.D2", setup), ("README.TXT", readme)])
+            volume(image, files=[("README.TXT", readme)])
         if PACK.exists():
             shutil.rmtree(PACK)
         stage.rename(PACK)

@@ -13,7 +13,6 @@ import tempfile
 import zipfile
 
 from project import ROOT, BUILD
-import system
 
 PACKS = {"peka": "peka", "media": "peka_media"}
 PEKA_IMAGES = {"programs/bios.d2", "disks/service.img", "disks/boot.img"}
@@ -56,6 +55,7 @@ def version(product):
     if product in PACKS:
         return package(product)["version"]
     if product == "pekos":
+        import system
         return system.version()
     return (ROOT / ("core" if product == "d2" else "computer") / "VERSION").read_text().strip()
 

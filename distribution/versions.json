@@ -1,28 +1,26 @@
 {
   "pekos": {
-    "version": "1.5.0",
-    "commit": "2638de7908af99a559cd962568c9d3e3a241a310",
-    "signature": "815cf6301e763d735193e02110b6028c757350f9806b053c647e1a441277ed8d9754d4b462d9e2b1fe72e222f105fcc45db1f95d9274a9860134933eacabcf0f",
-    "sourceTag": "peka-v1.0.0"
+    "version": "1.6.0",
+    "commit": "4dcfad9ee3b3a53b8bafc0a1a5481ee0d9f58b70",
+    "signature": "079ad5d5b92b64aa707b63eccfc7917916b447f5fbf815348ad913c25ce1fddcd41d26bc26e4781d9502090a508790e5fbbbd279c1be48012e1ffb2ef7c98007"
   },
   "dev": {
-    "version": "0.7.0",
-    "commit": "2db8394e0fd8a5ee4c42d4ddc991b998bb795a1d",
-    "signature": "65cdadaa686738e24d536d77b8cd168652419c273c11b73d125dbcad0cf521e4763a74a50ee9aade819ff9e94413d0021e2f63b06d0fbda1baf8e64698b18304",
+    "version": "0.8.0",
+    "commit": "4dcfad9ee3b3a53b8bafc0a1a5481ee0d9f58b70",
     "app": {
       "id": "peka.dev",
       "title": "Peka Dev",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "channel": "dev",
-      "size": 1103872,
-      "requires": "1.5.0",
+      "size": 592384,
+      "requires": "1.6.0",
       "notes": "Редактор кода, C, Lua, SDK и примеры",
       "description": "Редактор кода, C, Lua, SDK и примеры",
       "icon": "code"
     },
-    "sourceTag": "peka-v1.0.0"
+    "signature": "204b2f4b74058575abccbc714bd714170425cf1bb13fc3ab855bc6857c51019e407d75e790a7843a96cb1cfdb7d3cd678748d5914ae16c3f873ba8f754f7d105"
   },
-  "catalog": "84b2c66838c8e08ddd5e40898c7149e5d39461eaec03ef2106bda13c47f1c4524952ad761daee88ddc1a6c93b6125128ad06d45644621e6d7899be3b7278df08",
+  "catalog": "c757e3131c94315c2ec124b62fe0cb2807d252c086c28ce1fff5016a84d3d17a5e47d8131896eae46bf2e8990b5f470fc1dfb2143c23d3165d18f88e766fa10f",
   "apps": [
     {
       "app": {

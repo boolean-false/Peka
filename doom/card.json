@@ -1,0 +1,14 @@
+{
+  "app": {
+    "id": "media.doom",
+    "title": "Doom",
+    "version": "1.0.4",
+    "channel": "doom",
+    "size": 2769920,
+    "requires": "1.6.0",
+    "notes": "Сжатый пакет для PekOS 1.6.0. Меньше данных при загрузке.",
+    "description": "Первый эпизод Doom Shareware 1.9. Нужен ПК с 16 МиБ ОЗУ.",
+    "icon": "joy"
+  },
+  "source": "1caa45770013beccbec380e247cfcee7cc49d850ee6b21acf6af8be1bed5f443"
+}

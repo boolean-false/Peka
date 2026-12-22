@@ -1,0 +1,52 @@
+{
+    "parent": "peka:computer",
+    "script-name": "computer",
+    "model-name": "peka_shell",
+    "state-based": {
+        "offset": 0,
+        "bits": 4,
+        "variants": [
+            {
+                "model-name": "peka_closed"
+            },
+            {
+                "model-name": "peka_shell_fdd"
+            },
+            {
+                "model-name": "peka_closed_fdd"
+            },
+            {
+                "model-name": "peka_shell_disk"
+            },
+            {
+                "model-name": "peka_closed_disk"
+            },
+            {
+                "model-name": "peka_shell_on"
+            },
+            {
+                "model-name": "peka_closed_on"
+            },
+            {
+                "model-name": "peka_shell_fdd_on"
+            },
+            {
+                "model-name": "peka_closed_fdd_on"
+            },
+            {
+                "model-name": "peka_shell_disk_on"
+            },
+            {
+                "model-name": "peka_closed_disk_on"
+            }
+        ]
+    },
+    "hitbox": [
+        0.15625,
+        0,
+        0.015625,
+        0.6875,
+        1,
+        0.984375
+    ]
+}

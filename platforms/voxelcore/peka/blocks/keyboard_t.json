@@ -1,0 +1,19 @@
+{
+    "texture": "peka_ivory",
+    "model": "custom",
+    "rotation": "pane",
+    "material": "base:metal",
+    "script-name": "monitor",
+    "light-passing": true,
+    "sky-light-passing": true,
+    "base:durability": 2.0,
+    "model-name": "peka_keyboard_t",
+    "hitbox": [
+        0,
+        0,
+        0.2,
+        1,
+        0.1,
+        0.46
+    ]
+}

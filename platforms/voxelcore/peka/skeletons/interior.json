@@ -1,0 +1,35 @@
+{
+    "root": {
+        "nodes": [
+            {
+                "name": "board"
+            },
+            {
+                "name": "cpu"
+            },
+            {
+                "name": "memory1"
+            },
+            {
+                "name": "memory2"
+            },
+            {
+                "name": "video"
+            },
+            {
+                "name": "audio"
+            },
+            {
+                "name": "hdd"
+            },
+            {
+                "name": "fdd"
+            },
+            {
+                "name": "disk"
+            },
+            {"name": "cooler", "model": "peka_blades"},
+            {"name": "intake", "model": "peka_blades"}
+        ]
+    }
+}

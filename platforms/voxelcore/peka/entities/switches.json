@@ -1,0 +1,10 @@
+{
+    "components": [],
+    "skeleton-name": "peka:switches",
+    "hitbox": [0.05, 0.05, 0.05],
+    "body-type": "static",
+    "save": false,
+    "selectable": false,
+    "blocking": false,
+    "solid": false
+}

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<container size="744,557" color="#00000000">
+    <container id="world" size="1,1" color="#00000000" visible="false"
+        onclick="screen_click(1)" onrightclick="screen_click(2)" onmiddleclick="screen_click(4)"/>
+    <textbox id="typing" pos="-16,-16" size="1,1" color="0" text-color="#00000000"
+        editable="true" sub-consumer="input_changed" oncontrolkey="control_key" placeholder=""></textbox>
+    <container id="bezel" size="744,557" color="#00000000">
+        <container id="well" pos="52,50" size="640,400" color="#090c0dff" interactive="false"/>
+        <container id="glass" pos="52,50" size="640,400" color="#090c0dff"
+            onclick="screen_click(1)" onrightclick="screen_click(2)" onmiddleclick="screen_click(4)"/>
+        <canvas id="surface" size="320,200" visible="false" interactive="false"/>
+        <canvas id="large" size="640,400" visible="false" interactive="false"/>
+        <image id="screen" pos="52,50" size="640,400" src="" region="0,1,1,0" visible="false" interactive="false"/>
+        <label id="output" pos="76,74" size="592,348" color="#e1e4dcff" visible="false" interactive="false"/>
+        <container id="shade" pos="52,50" size="640,400" color="#00000000" interactive="false"/>
+        <image id="frame" size="744,557" src="gui/dm140" interactive="false"/>
+        <image id="rail" pos="718,135" size="24,284" src="gui/dm_rail" interactive="false"/>
+        <container id="sizeDial" pos="718,135" size="24,84" color="#00000000" hover-color="#ffffff13"
+            onclick="turn(1,1)" onrightclick="turn(1,-1)" onmiddleclick="turn(1,0)"/>
+        <container id="lightDial" pos="718,219" size="24,84" color="#00000000" hover-color="#ffffff13"
+            onclick="turn(2,1)" onrightclick="turn(2,-1)" onmiddleclick="turn(2,0)"/>
+        <container id="volumeDial" pos="718,303" size="24,84" color="#00000000" hover-color="#ffffff13"
+            onclick="turn(3,1)" onrightclick="turn(3,-1)" onmiddleclick="turn(3,0)"/>
+        <container id="sizeMark" size="9,2" color="#f1ddbaff" interactive="false"/>
+        <container id="lightMark" size="9,2" color="#f1ddbaff" interactive="false"/>
+        <container id="volumeMark" size="9,2" color="#f1ddbaff" interactive="false"/>
+        <container id="expand" pos="717,391" size="26,29" color="#00000000" hover-color="#ffffff23"
+            tooltip="На весь экран" onclick="fullscreen()" onrightclick="change_fit()"/>
+        <container id="info" pos="167,502" size="68,33" color="#00000000"/>
+        <container id="vents" pos="288,501" size="144,35" color="#00000000" interactive="false">
+            <container id="meter" pos="3,3" size="138,29" color="#767469ff" visible="false" interactive="false">
+                <container id="lcd" pos="2,2" size="134,25" color="#a8ad94ff"/>
+                <label id="rate" pos="2,3" size="134,23" align="center" color="#30382aff"/>
+            </container>
+        </container>
+        <container id="cabinet" size="57,30" color="#00000000" hover-color="#ffffff30" pressed-color="#25211b50"
+            tooltip="Системный блок" onclick="open_case()"/>
+        <container id="fps" size="57,30" color="#00000000" hover-color="#ffffff30" pressed-color="#25211b50"
+            tooltip="Частота кадров" onclick="toggle_fps()"/>
+        <container id="background" size="40,35" color="#00000000" interactive="false">
+            <container id="lamp" pos="15,17" size="10,3" color="#a5f784ff" visible="false" interactive="false"/>
+        </container>
+        <container id="power" pos="672,505" size="35,27" color="#00000000" hover-color="#ffffff30" pressed-color="#25211b40"
+            tooltip="Питание" onclick="toggle_power()"/>
+    </container>
+    <image id="pointer" size="18,18" src="" region="0,1,1,0" visible="false" interactive="false"/>
+    <container id="bar" size="323,32" color="#181b19ef" visible="false">
+        <container pos="11,13" size="6,6" color="#acd689ff" interactive="false"/>
+        <label id="mode" pos="27,5" size="100,22" color="#e0e2dfff" interactive="false">Ввод в ПК</label>
+        <label id="capture" pos="27,5" size="278,22" color="#e0e2dfff" visible="false" interactive="false"/>
+        <container id="divider" pos="122,7" size="1,18" color="#ffffff3d" interactive="false"/>
+        <label id="hint" pos="135,5" size="166,22" color="#cbcfcbff" interactive="false">Shift + Esc   Выйти</label>
+        <container id="shrink" size="87,30" pos="286,1" color="#00000000" hover-color="#ffffff20"
+            visible="false" onclick="fullscreen()" onrightclick="change_fit()">
+            <label pos="0,4" size="87,22" color="#e0e2dfff" align="center" interactive="false">В рамке</label>
+        </container>
+        <container id="leave" size="31,30" pos="291,1" color="#00000000" hover-color="#ffffff20"
+            tooltip="Вернуться в мир   Shift + Esc" onclick="leave()">
+            <label pos="0,4" size="31,22" color="#dde0daff" align="center" interactive="false">×</label>
+        </container>
+    </container>
+    <container id="consent" size="1,1" color="#00000077" visible="false">
+        <container id="question" size="568,228" color="#222421ff">
+            <label pos="14,9" size="540,22" color="#f4f3eeff" interactive="false">Peka    Доступ к реальной сети</label>
+            <container pos="14,40" size="540,1" color="#ffffff30" interactive="false"/>
+            <label id="source" pos="14,51" size="265,22" color="#f4f3eeff" interactive="false"/>
+            <label id="direction" pos="284,51" size="270,22" align="right" color="#e5c785ff" interactive="false"/>
+            <label id="target" pos="14,80" size="540,22" color="#f4f3eeff" interactive="false"/>
+            <label id="details" pos="14,105" size="540,22" color="#c0c1b6ff" interactive="false"/>
+            <label id="warning" pos="14,143" size="540,22" interactive="false"/>
+            <button id="deny" pos="14,183" size="174,31" color="#565852ff" hover-color="#78605aff" onclick="decide(false)">Отклонить   Esc</button>
+            <button id="allow" pos="405,183" size="149,31" color="#4d6353ff" hover-color="#6a826dff" onclick="decide(true)">Разрешить</button>
+        </container>
+    </container>
+</container>

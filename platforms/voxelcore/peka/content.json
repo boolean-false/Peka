@@ -1,0 +1,46 @@
+{
+    "blocks": [
+        "computer",
+        "chassis",
+        "t40",
+        "t40_empty",
+        "monitor",
+        "d_link",
+        "keyboard",
+        "keyboard_t",
+        "speakers",
+        "desktop",
+        "lcd",
+        "net_cable",
+        "router"
+    ],
+    "items": [
+        "d2_m1",
+        "d2_cpu50",
+        "d2_cpu100",
+        "d2_cpu200",
+        "d2_ram8",
+        "d2_ram16",
+        "d2_ram32",
+        "d2_video",
+        "d2_pcm",
+        "d2_fm",
+        "d2_hdd",
+        "d2_fdd",
+        "d2_disk",
+        "d2_service",
+        "d2_boot",
+        "d2_data",
+        "d2_data32",
+        "d2_hd32",
+        "d2_pt80",
+        "d2_usb",
+        "d2_creative"
+    ],
+    "entities": [
+        "activity",
+        "interior",
+        "panel",
+        "switches"
+    ]
+}

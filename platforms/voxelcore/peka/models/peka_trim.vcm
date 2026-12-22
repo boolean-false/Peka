@@ -1,0 +1,6 @@
+@rect from (0.5,-0.5,0.504) right (-1,0,0) up (0,1,0) texture "blocks:pc_monitor_front"
+@box from (-0.5,-0.5,0.501) to (-0.478,0.5,0.528) texture "blocks:peka_silver"
+@box from (0.478,-0.5,0.501) to (0.5,0.5,0.528) texture "blocks:peka_steel"
+@box from (-0.478,0.47,0.501) to (0.478,0.5,0.528) texture "blocks:peka_silver"
+@box from (-0.478,-0.5,0.501) to (0.478,-0.47,0.528) texture "blocks:peka_steel"
+@box from (0.391,-0.493,0.528) to (0.427,-0.482,0.531) texture "blocks:peka_mint"

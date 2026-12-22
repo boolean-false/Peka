@@ -1,0 +1,12 @@
+{
+    "root": {
+        "nodes": [
+            {"name": "power"},
+            {"name": "reset"},
+            {"name": "usb1", "model": "peka_usb"},
+            {"name": "usb2", "model": "peka_usb"},
+            {"name": "light1", "model": "peka_usb_light"},
+            {"name": "light2", "model": "peka_usb_light"}
+        ]
+    }
+}

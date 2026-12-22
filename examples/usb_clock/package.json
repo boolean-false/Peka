@@ -1,0 +1,7 @@
+{
+    "id": "usb_clock",
+    "title": "USB Clock",
+    "version": "1.0.0",
+    "description": "Пример устройства USB для Peka",
+    "dependencies": ["!peka@>=1.0.0"]
+}

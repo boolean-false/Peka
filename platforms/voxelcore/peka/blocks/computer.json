@@ -1,0 +1,73 @@
+{
+    "texture-faces": [
+        "pc_side",
+        "pc_side",
+        "pc_top",
+        "pc_top",
+        "pc_back",
+        "pc_front"
+    ],
+    "model": "custom",
+    "rotation": "pane",
+    "material": "base:metal",
+    "script-name": "computer",
+    "base:durability": 6.0,
+    "inventory-size": 11,
+    "fields": {
+        "installed": {
+            "type": "int32"
+        }
+    },
+    "model-name": "peka_closed_fdd",
+    "light-passing": true,
+    "sky-light-passing": true,
+    "ambient-occlusion": false,
+    "state-based": {
+        "offset": 0,
+        "bits": 4,
+        "variants": [
+            {
+                "model-name": "peka_shell_fdd"
+            },
+            {
+                "model-name": "peka_closed"
+            },
+            {
+                "model-name": "peka_shell"
+            },
+            {
+                "model-name": "peka_closed_disk"
+            },
+            {
+                "model-name": "peka_shell_disk"
+            },
+            {
+                "model-name": "peka_closed_fdd_on"
+            },
+            {
+                "model-name": "peka_shell_fdd_on"
+            },
+            {
+                "model-name": "peka_closed_on"
+            },
+            {
+                "model-name": "peka_shell_on"
+            },
+            {
+                "model-name": "peka_closed_disk_on"
+            },
+            {
+                "model-name": "peka_shell_disk_on"
+            }
+        ]
+    },
+    "base:loot": [],
+    "hitbox": [
+        0.15625,
+        0,
+        0.015625,
+        0.6875,
+        1,
+        0.984375
+    ]
+}

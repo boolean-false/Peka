@@ -1,0 +1,24 @@
+{
+    "texture": "peka_ivory",
+    "model": "custom",
+    "rotation": "pane",
+    "material": "base:metal",
+    "script-name": "monitor",
+    "light-passing": true,
+    "sky-light-passing": true,
+    "base:durability": 2.0,
+    "model-name": "peka_dm140",
+    "hitbox": [
+        0.015625,
+        0,
+        0.046875,
+        0.96875,
+        0.9375,
+        0.94140625
+    ],
+    "fields": {
+        "output": {
+            "type": "int32"
+        }
+    }
+}

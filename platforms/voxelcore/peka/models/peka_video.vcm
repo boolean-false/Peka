@@ -1,0 +1,12 @@
+@box from (-0.21875,-0.125,-0.40625) to (0.015625,-0.09375,0.0625) texture "blocks:peka_pcb"
+@box from (-0.25,-0.125,-0.40625) to (-0.21875,-0.015625,0.0625) texture "blocks:peka_pcb" {
+  @part tags (west) texture "blocks:peka_video" region (0,0,1,1)
+}
+@box from (-0.265625,-0.140625,-0.421875) to (0.015625,-0.015625,-0.40625) texture "blocks:peka_silver"
+@box from (-0.171875,-0.09375,-0.359375) to (-0.078125,-0.0625,-0.109375) texture "blocks:peka_ink"
+@box from (-0.171875,-0.0625,-0.34375) to (-0.164844,-0.03125,-0.15625) texture "blocks:peka_silver"
+@box from (-0.15625,-0.0625,-0.34375) to (-0.149219,-0.03125,-0.15625) texture "blocks:peka_silver"
+@box from (-0.140625,-0.0625,-0.34375) to (-0.133594,-0.03125,-0.15625) texture "blocks:peka_silver"
+@box from (-0.125,-0.0625,-0.34375) to (-0.117969,-0.03125,-0.15625) texture "blocks:peka_silver"
+@box from (-0.109375,-0.0625,-0.34375) to (-0.102344,-0.03125,-0.15625) texture "blocks:peka_silver"
+@box from (-0.203125,-0.09375,-0.0625) to (-0.015625,-0.078125,-0.015625) texture "blocks:peka_ink"

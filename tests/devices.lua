@@ -1,0 +1,45 @@
+return function(lab)
+    local function image(code)
+        return lab.vm.prepare(lab.vm.encode({{
+            types="iiii",params=0,result="i",code=code
+        }},{ram=16,data="PC"}))
+    end
+    local boot=image({
+        {"iconst",1,65},{"sys",2,1,1},{"sys",3,3,1},{"sys",4,2,1},
+        {"sys",1,65535,1},{"ret",3}
+    })
+    local pool=lab.pool.new(boot,32,3)
+    local a,b=pool:acquire("a"),pool:acquire("b")
+    assert(a~=b and a.cpu.image==b.cpu.image)
+    assert(pool.count==2 and pool.bytes==32)
+    assert(a==pool:acquire("a") and not pool:acquire("c"))
+    a.cpu:write(0,"AA")
+    assert(b.cpu:read(0,2)=="PC" and a.cpu:read(0,2)=="AA")
+    a:buttons(5)
+    b:buttons(2)
+    assert(not pcall(a.buttons,a,8))
+    assert(a:run(4)=="budget" and a.serial=="A" and b.serial=="")
+    assert(a.cpu.stack[1].r[4]==-2 and not a.frame)
+    assert(pool:acquire("a"):run(10)=="halt")
+    assert(a.cpu.value==5 and a.cpu.stack[1].r[1]==-1)
+    assert(b:run(10)=="halt" and b.cpu.value==2)
+    pool:remove("a")
+    pool:remove("a")
+    local fresh=pool:acquire("a")
+    assert(fresh~=a and fresh.cpu.steps==0 and fresh.cpu:read(0,2)=="PC")
+    local single=lab.pool.new(boot,32,1)
+    assert(single:acquire("one") and not single:acquire("two"))
+    local noise=lab.computer.new(image({{"sys",1,1,1},{"jmp",1}}))
+    local status,used=noise:run(10000)
+    assert(status=="budget" and used==127 and #noise.serial==64)
+    for i=1,20 do noise:run(10000) end
+    assert(#noise.serial==1024)
+    local scheduler=lab.scheduler.new(function() return 0 end,16)
+    local job=scheduler:submit(fresh.cpu,50)
+    assert(scheduler:pump(1)==2)
+    assert(job.ready and job.status=="wait" and job.value==1)
+    assert(not pcall(scheduler.submit,scheduler,fresh.cpu,100))
+    fresh:service()
+    assert(fresh.serial=="A")
+    lab.record("Устройства","раздельная память, остановка, повторный вход, лимиты и ошибки портов")
+end

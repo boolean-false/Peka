@@ -1,0 +1,9 @@
+{
+    "texture-faces": ["pc_monitor_side","pc_monitor_side","pc_monitor_side","pc_monitor_side","pc_monitor_back","pc_monitor_front"],
+    "model": "block",
+    "rotation": "pane",
+    "material": "base:metal",
+    "script-name": "monitor",
+    "fields": {"output": {"type": "int32"}},
+    "base:durability": 3.0
+}

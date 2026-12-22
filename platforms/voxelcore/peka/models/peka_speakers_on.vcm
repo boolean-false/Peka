@@ -1,0 +1,12 @@
+@box from (0.140625,0,0.390625) to (0.265625,0.03125,0.609375) texture "blocks:peka_wire"
+@box from (0.734375,0,0.390625) to (0.859375,0.03125,0.609375) texture "blocks:peka_wire"
+@box from (0.0625,0.03125,0.3125) to (0.9375,0.296875,0.65625) texture "blocks:peka_stone" {
+  @part tags (top) texture "blocks:peka_dm_grille" region (0,0,1,1)
+}
+@box from (0.046875,0.03125,0.65625) to (0.953125,0.296875,0.6875) texture "blocks:peka_ivory" {
+  @part tags (south) texture "blocks:peka_speaker" region (0,0,1,1)
+}
+@box from (0.453125,0.125,0.6875) to (0.546875,0.21875,0.703125) texture "blocks:peka_edge"
+@box from (0.460938,0.132812,0.703125) to (0.539062,0.210938,0.726562) texture "blocks:peka_silver"
+@box from (0.5,0.1875,0.726562) to (0.507812,0.210938,0.729688) texture "blocks:peka_shadow"
+@box from (0.484375,0.242188,0.6875) to (0.515625,0.253906,0.690625) texture "blocks:peka_mint"

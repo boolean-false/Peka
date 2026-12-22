@@ -1,0 +1,1 @@
+@rect from (0.5,-0.5,0.508) right (-1,0,0) up (0,1,0) texture "$signal" region (0,1,1,0) shading off

@@ -1,0 +1,8 @@
+@box from (0.476562,0.00390625,0.476562) to (0.523438,0.0507812,0.523438) texture "blocks:peka_blue" {
+  @part tags (top) texture "blocks:peka_sky" region (0,0,1,1)
+}
+@box from (0.4375,0,0.4375) to (0.5625,0.0625,0.5625) texture "blocks:peka_wire"
+@box from (0.453125,0.0625,0.453125) to (0.546875,0.0703125,0.546875) texture "blocks:peka_gold"
+@box from (0.476562,0.0507812,0.476562) to (0.523438,1.00391,0.523438) texture "blocks:peka_blue" {
+  @part tags (top) texture "blocks:peka_sky" region (0,0,1,1)
+}

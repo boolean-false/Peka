@@ -1,0 +1,18 @@
+@bone move (-0.04,0.015,0.12) {
+  @bone rotate (0,132,0) scale (1.24,1.24,1.24) {
+    @box from (-0.034375,-0.0139063,-0.0609375) to (0.034375,0.0139063,0.0078125) texture "blocks:peka_silver" {
+      @part tags (top) texture "blocks:peka_usb_plug" region (0,0,1,1)
+      @part tags (north) texture "blocks:peka_usb_tip" region (0,0,1,1)
+    }
+    @box from (-0.04125,-0.0192187,0.0059375) to (0.04125,0.0192187,0.164531) texture "blocks:peka_carbon"
+    @box from (-0.0454688,-0.0153125,0.0101563) to (0.0454688,0.0153125,0.160156) texture "blocks:peka_ocean"
+    @box from (-0.0403125,0.01875,0.01125) to (0.0403125,0.0221875,0.1275) texture "blocks:peka_blue" {
+      @part tags (top) texture "blocks:peka_creative_label" region (0,0,1,1)
+    }
+    @box from (-0.0403125,-0.0221875,0.01125) to (0.0403125,-0.01875,0.1275) texture "blocks:peka_stone"
+    @box from (-0.0460938,-0.0176562,0.128125) to (0.0460938,0.0176562,0.167187) texture "blocks:peka_gold"
+    @box from (-0.04125,-0.0223437,0.128125) to (0.04125,0.0223437,0.162187) texture "blocks:peka_gold"
+    @box from (-0.036875,-0.014375,0.166719) to (0.036875,0.014375,0.168594) texture "blocks:peka_carbon"
+    @box from (-0.01625,-0.0040625,0.168125) to (0.01625,0.0040625,0.169063) texture "blocks:peka_slate"
+  }
+}

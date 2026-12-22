@@ -1,0 +1,36 @@
+{
+    "texture": "peka_ivory",
+    "model": "custom",
+    "rotation": "pane",
+    "material": "base:metal",
+    "script-name": "monitor",
+    "light-passing": true,
+    "sky-light-passing": true,
+    "base:durability": 2.0,
+    "model-name": "peka_speakers",
+    "hitbox": [
+        0.046875,
+        0,
+        0.3125,
+        0.90625,
+        0.296875,
+        0.421875
+    ],
+    "fields": {
+        "muted": {
+            "type": "int32"
+        }
+    },
+    "state-based": {
+        "offset": 0,
+        "bits": 2,
+        "variants": [
+            {
+                "model-name": "peka_speakers_on"
+            },
+            {
+                "model-name": "peka_speakers_mute"
+            }
+        ]
+    }
+}

@@ -1,0 +1,4 @@
+disk tools=Peka Dev · Инструменты C и Lua
+disk source=Peka Dev · Исходники системы
+disk doom=Doom · Установочный диск
+disk quake=Quake · Установочный диск

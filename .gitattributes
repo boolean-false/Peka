@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.d2 binary
+*.img binary
+*.png binary
+*.bitmap binary
+*.idx binary
+*.pwa binary
+*.pcm binary
+*.wav binary
+*.zip binary

@@ -1,0 +1,13 @@
+{
+  "name": "Studio",
+  "url": "https://example.org/programs",
+  "apps": [
+    {
+      "channel": "counter",
+      "file": "counter.pek",
+      "description": "Считает нажатия кнопки в окне.",
+      "icon": "calc",
+      "notes": "Первый выпуск"
+    }
+  ]
+}

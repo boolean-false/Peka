@@ -1,0 +1,6 @@
+{
+    "root": {
+        "model": "peka_trim",
+        "nodes": [{"name": "picture", "model": "peka_picture"}]
+    }
+}

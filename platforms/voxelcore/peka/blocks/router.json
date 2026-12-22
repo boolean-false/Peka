@@ -1,0 +1,31 @@
+{
+    "texture": "peka_ivory",
+    "model": "custom",
+    "model-name": "peka_router",
+    "rotation": "pane",
+    "material": "base:metal",
+    "script-name": "ethernet",
+    "light-passing": true,
+    "sky-light-passing": true,
+    "hitbox": [
+        0.09375,
+        0,
+        0.1875,
+        0.8125,
+        0.234375,
+        0.609375
+    ],
+    "base:durability": 2.0,
+    "state-based": {
+        "offset": 0,
+        "bits": 2,
+        "variants": [
+            {
+                "model-name": "peka_router_on"
+            },
+            {
+                "model-name": "peka_router_ask"
+            }
+        ]
+    }
+}

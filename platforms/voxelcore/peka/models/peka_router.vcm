@@ -1,0 +1,38 @@
+@box from (0.15625,0,0.28125) to (0.265625,0.03125,0.359375) texture "blocks:peka_shadow"
+@box from (0.15625,0,0.65625) to (0.265625,0.03125,0.734375) texture "blocks:peka_shadow"
+@box from (0.171875,0.0625,0.1875) to (0.25,0.1875,0.28125) texture "blocks:peka_edge"
+@box from (0.1875,0.1875,0.203125) to (0.234375,0.640625,0.25) texture "blocks:peka_ivory"
+@box from (0.1875,0.578125,0.203125) to (0.234375,0.59375,0.25) texture "blocks:peka_ocean"
+@box from (0.734375,0,0.28125) to (0.84375,0.03125,0.359375) texture "blocks:peka_shadow"
+@box from (0.734375,0,0.65625) to (0.84375,0.03125,0.734375) texture "blocks:peka_shadow"
+@box from (0.75,0.0625,0.1875) to (0.828125,0.1875,0.28125) texture "blocks:peka_edge"
+@box from (0.765625,0.1875,0.203125) to (0.8125,0.640625,0.25) texture "blocks:peka_ivory"
+@box from (0.765625,0.578125,0.203125) to (0.8125,0.59375,0.25) texture "blocks:peka_ocean"
+@box from (0.109375,0.03125,0.25) to (0.890625,0.171875,0.765625) texture "blocks:peka_stone"
+@box from (0.09375,0.15625,0.234375) to (0.90625,0.21875,0.78125) texture "blocks:peka_ivory"
+@box from (0.21875,0.21875,0.296875) to (0.78125,0.222656,0.546875) texture "blocks:peka_ivory" {
+  @part tags (top) texture "blocks:peka_dm_grille" region (0,0,1,1)
+}
+@box from (0.125,0.0625,0.765625) to (0.875,0.15625,0.78125) texture "blocks:peka_edge"
+@box from (0.15625,0.065625,0.78125) to (0.375,0.153125,0.783125) texture "blocks:peka_edge" {
+  @part tags (south) texture "blocks:peka_router_title" region (0,0,1,1)
+}
+@box from (0.25,0.0625,0.238281) to (0.359375,0.140625,0.25) texture "blocks:peka_shadow"
+@box from (0.265625,0.078125,0.234375) to (0.34375,0.125,0.238281) texture "blocks:peka_ink"
+@box from (0.265625,0.117188,0.232813) to (0.34375,0.125,0.234375) texture "blocks:peka_gold"
+@box from (0.375,0.0625,0.238281) to (0.484375,0.140625,0.25) texture "blocks:peka_shadow"
+@box from (0.390625,0.078125,0.234375) to (0.46875,0.125,0.238281) texture "blocks:peka_ink"
+@box from (0.390625,0.117188,0.232813) to (0.46875,0.125,0.234375) texture "blocks:peka_gold"
+@box from (0.5,0.0625,0.238281) to (0.609375,0.140625,0.25) texture "blocks:peka_shadow"
+@box from (0.515625,0.078125,0.234375) to (0.59375,0.125,0.238281) texture "blocks:peka_ink"
+@box from (0.515625,0.117188,0.232813) to (0.59375,0.125,0.234375) texture "blocks:peka_gold"
+@box from (0.625,0.0625,0.238281) to (0.734375,0.140625,0.25) texture "blocks:peka_shadow"
+@box from (0.640625,0.078125,0.234375) to (0.71875,0.125,0.238281) texture "blocks:peka_ink"
+@box from (0.640625,0.117188,0.232813) to (0.71875,0.125,0.234375) texture "blocks:peka_gold"
+@box from (0.453125,0.09375,0.78125) to (0.5,0.117188,0.785156) texture "blocks:peka_ink"
+@box from (0.53125,0.09375,0.78125) to (0.578125,0.117188,0.785156) texture "blocks:peka_ink"
+@box from (0.609375,0.09375,0.78125) to (0.65625,0.117188,0.785156) texture "blocks:peka_ink"
+@box from (0.6875,0.09375,0.78125) to (0.734375,0.117188,0.785156) texture "blocks:peka_ink"
+@box from (0.765625,0.09375,0.78125) to (0.8125,0.117188,0.785156) texture "blocks:peka_ink"
+@box from (0.6875,0.21875,0.640625) to (0.828125,0.225,0.6875) texture "blocks:peka_wire"
+@box from (0.703125,0.225,0.65625) to (0.8125,0.228125,0.671875) texture "blocks:peka_ink"

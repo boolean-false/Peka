@@ -1,0 +1,246 @@
+version: '3'
+vars:
+  PYTHON: '{{if eq OS "windows"}}python{{else}}python3{{end}}'
+tasks:
+  default:
+    cmds: [task --list]
+  test:
+    desc: Проверить ядро в LuaJIT
+    cmds: ['{{.PYTHON}} -B tools/project.py test {{.CLI_ARGS}}']
+  headless:
+    desc: Проверить мод в изолированном VoxelCore
+    cmds: ['{{.PYTHON}} -B tools/project.py headless {{.CLI_ARGS}}']
+  build:
+    desc: Собрать мод в build/content/peka
+    cmds: ['{{.PYTHON}} -B tools/project.py build {{.CLI_ARGS}}']
+  d2:package:
+    desc: Упаковать D2 Runtime и исходники SDK без сборки ПК и PekOS
+    cmds: ['{{.PYTHON}} -B tools/platform_pack.py d2']
+  d2:sdk:
+    desc: Установить d2cc и независимый SDK в build/d2-sdk
+    cmds: ['{{.PYTHON}} -B tools/toolchain.py d2-sdk']
+  d2:cc:
+    desc: Собрать гостя на C без заголовков и сервисов ПК
+    cmds: ['{{.PYTHON}} -B tools/toolchain.py d2-cc {{.CLI_ARGS}}']
+  d2:lua:
+    desc: Собрать исходник Lua и привязки C в гостевой образ D2IR
+    cmds: ['{{.PYTHON}} -B tools/toolchain.py d2-lua {{.CLI_ARGS}}']
+  computer:package:
+    desc: Упаковать Peka Computer с BIOS и независимым примером ядра
+    cmds: ['{{.PYTHON}} -B tools/platform_pack.py computer']
+  pekos:package:
+    desc: Упаковать установочный диск и готовый HDD PekOS
+    cmds: ['{{.PYTHON}} -B tools/platform_pack.py pekos']
+  platform:package:
+    desc: Подготовить все независимые комплекты Peka Platform
+    cmds: ['{{.PYTHON}} -B tools/platform_pack.py all']
+  test:platform:
+    desc: Проверить распакованные комплекты вне дерева проекта
+    cmds: ['{{.PYTHON}} -B tools/test_platform.py {{.CLI_ARGS}}']
+  test:net:
+    desc: Wi-Fi, Ethernet и TCP, UDP, HTTP на локальном стенде VoxelCore
+    cmds: ['{{.PYTHON}} -B tools/net_tests.py {{.CLI_ARGS}}']
+  net:
+    desc: Два компьютера в отдельном мире с роутером
+    cmds: ['{{.PYTHON}} -B tools/net_tests.py --mode play {{.CLI_ARGS}}']
+  dev:build:
+    desc: Собрать диски инструментов и исходников Peka Dev
+    cmds: ['{{.PYTHON}} -B tools/development.py build']
+  dev:package:
+    desc: Упаковать dev.pek и исходники для PekOS
+    cmds: ['{{.PYTHON}} -B tools/development.py package']
+  dev:
+    desc: Открыть Peka с дисками DEV и SRC в отдельном мире
+    cmds: ['{{.PYTHON}} -B tools/development.py play {{.CLI_ARGS}}']
+  test:dev:
+    desc: Проверить разработку внутри PekOS. Длинные сборки только по флагу
+    cmds: ['{{.PYTHON}} -B tools/development.py test {{.CLI_ARGS}}']
+  media:build:
+    desc: Собрать Peka Media с DEV и SRC, --games добавляет игры
+    cmds: ['{{.PYTHON}} -B tools/media.py build {{.CLI_ARGS}}']
+  media:package:
+    desc: Упаковать Peka Media для локальной установки
+    cmds: ['{{.PYTHON}} -B tools/media.py package {{.CLI_ARGS}}']
+  media:
+    desc: Открыть Peka Media, --games добавляет игры
+    cmds: ['{{.PYTHON}} -B tools/media.py play {{.CLI_ARGS}}']
+  test:media:
+    desc: Проверить отдельный пак в VoxelCore без игровых ресурсов
+    cmds: ['{{.PYTHON}} -B tools/media.py test {{.CLI_ARGS}}']
+  test:media:install:
+    desc: Установить обе игры с отдельных дисков на один HDD в VoxelCore
+    cmds: ['{{.PYTHON}} -B tools/media.py install {{.CLI_ARGS}}']
+  play:
+    desc: Открыть Peka в тестовом мире до нажатия Esc
+    cmds: ['{{.PYTHON}} -B tools/project.py play {{.CLI_ARGS}}']
+  pc:
+    desc: Два корпуса и комплектующие в отдельном мире (F8 для выхода)
+    cmds: ['{{.PYTHON}} -B tools/project.py play --pc {{.CLI_ARGS}}']
+  pc:build:
+    desc: Собрать гостевую диагностику шины и дисков
+    cmds: ['{{.PYTHON}} -B tools/toolchain.py cc examples/diagnostics.c -o build/diagnostics.d2']
+  disk:
+    desc: Упаковать программу D2IR в загрузочный образ D2B1
+    cmds: ['{{.PYTHON}} -B tools/disk.py {{.CLI_ARGS}}']
+  kernel:build:
+    desc: Собрать независимое ядро и его приложение без PekOS
+    cmds:
+      - '{{.PYTHON}} -B tools/firmware.py --kernel'
+  test:kernel:
+    desc: Проверить загрузку независимой ОС, передачу прав и ответ программы через BIOS
+    cmds:
+      - task: kernel:build
+      - '{{.PYTHON}} -B tools/project.py test --suites kernel'
+  volume:
+    desc: Создать образ D2FS, добавить или извлечь файлы
+    cmds: ['{{.PYTHON}} -B tools/volume.py {{.CLI_ARGS}}']
+  test:fs:
+    desc: Проверить D2FS на гостевом процессоре с обрывами записи
+    cmds:
+      - '{{.PYTHON}} -B tools/toolchain.py cc tests/cases/d2fs.c system/os/fs.c --stack 131072 -o build/d2fs.d2'
+      - '{{.PYTHON}} -B tools/project.py test --suites d2fs'
+  os:
+    desc: ПК с системной дискетой PekOS
+    cmds: ['{{.PYTHON}} -B tools/project.py play --pc --bios --system {{.CLI_ARGS}}']
+  desk:build:
+    desc: Собрать PekOS, оконные программы и демонстрационный HDD
+    cmds: ['{{.PYTHON}} -B tools/system.py --desk']
+  app:info:
+    desc: Добавить в программу d2cc название, значок и способ запуска
+    cmds: ['{{.PYTHON}} -B tools/appinfo.py {{.CLI_ARGS}}']
+  app:pack:
+    desc: Собрать .pek из папки с package.app
+    cmds: ['{{.PYTHON}} -B tools/app_package.py pack {{.CLI_ARGS}}']
+  app:publish:
+    desc: Подготовить подписанный каталог или файлы для выпуска одного приложения
+    cmds: ['{{.PYTHON}} -B tools/app_package.py publish {{.CLI_ARGS}}']
+  desk:
+    desc: Открыть готовый рабочий стол PekOS в VoxelCore
+    cmds:
+      - task: desk:build
+      - '{{.PYTHON}} -B tools/project.py play --pc --bios --hdd build/pekos-hdd.img {{.CLI_ARGS}}'
+  test:desk:
+    desc: Рабочий стол, окно приложения, документы и полный экран в PekOS
+    cmds:
+      - task: desk:build
+      - '{{.PYTHON}} -B tools/project.py test --suites desk {{.CLI_ARGS}}'
+  os:build:
+    desc: Собрать ядро PekOS, программы и установочный диск на 16 МиБ
+    cmds: ['{{.PYTHON}} -B tools/system.py']
+  test:os:
+    desc: Установка ОС со сменного диска, загрузка с HDD и запуск процессов в LuaJIT
+    cmds:
+      - '{{.PYTHON}} -B tools/system.py {{if not (contains "--upgrade-from" .CLI_ARGS)}}--tests{{end}}'
+      - '{{.PYTHON}} -B tools/project.py test --suites system {{.CLI_ARGS}}'
+  quake:build:
+    desc: Собрать локальный порт Quake из своих исходников
+    cmds: ['{{.PYTHON}} -B tools/quake.py build {{.CLI_ARGS}}']
+  quake:
+    desc: Запустить свою копию Quake в тестовом мире VoxelCore
+    cmds: ['{{.PYTHON}} -B tools/quake.py play {{.CLI_ARGS}}']
+  quake:disk:
+    desc: Упаковать свою копию Quake на съёмный диск D2FS
+    cmds: ['{{.PYTHON}} -B tools/quake.py disk {{.CLI_ARGS}}']
+  quake:hdd:
+    desc: Проверить Quake в VoxelCore с HDD, монитором и при необходимости сохранением
+    cmds: ['{{.PYTHON}} -B tools/quake.py hdd {{.CLI_ARGS}}']
+  quake:check:
+    desc: Проверить короткий отрезок E1M1, звук и ввод
+    cmds: ['{{.PYTHON}} -B tools/quake.py check {{.CLI_ARGS}}']
+  quake:bench:
+    desc: Сравнить вывод Quake на Peka M1 и D2 Graphics
+    cmds: ['{{.PYTHON}} -B tools/quake.py bench {{.CLI_ARGS}}']
+  bios:
+    desc: ПК с BIOS и установщиком PekOS или указанным образом диска
+    cmds: ['{{.PYTHON}} -B tools/project.py play --pc --bios {{.CLI_ARGS}}']
+  bios:build:
+    desc: Пересобрать прошивку и диагностическую дискету мода
+    cmds: ['{{.PYTHON}} -B tools/firmware.py']
+  test:bios:
+    desc: Проверить настоящую прошивку и передачу управления в LuaJIT
+    cmds: ['{{.PYTHON}} -B tools/project.py test --suites bios,processes']
+  test:hardware:
+    desc: Проверить сборку, питание и сохранение инвентаря в VoxelCore
+    cmds: ['{{.PYTHON}} -B tools/project.py headless --pc --usb-example {{.CLI_ARGS}}']
+  setup:
+    desc: Собрать d2cc на C++ через CMake и LLVM
+    cmds: ['{{.PYTHON}} -B tools/toolchain.py setup']
+  cc:
+    desc: Собрать C, LLVM IR или bitcode в D2IR через d2cc
+    cmds: ['{{.PYTHON}} -B tools/toolchain.py cc {{.CLI_ARGS}}']
+  standalone:
+    desc: Загрузить ПК с PekOS или своим диском в текстовой консоли
+    cmds: ['{{.PYTHON}} -B tools/standalone.py {{.CLI_ARGS}}']
+  run:
+    desc: Запустить готовый D2IR через LuaJIT
+    cmds: ['{{.PYTHON}} -B tools/toolchain.py run {{.CLI_ARGS}}']
+  test:cc:
+    desc: Проверить драйвер, диагностику и перевод C через LLVM
+    cmds: ['{{.PYTHON}} -B tools/test_d2cc.py {{.CLI_ARGS}}']
+  doom:
+    desc: Запустить локальный Doom на экране Peka в отдельном мире
+    cmds: ['{{.PYTHON}} -B tools/doom.py play {{.CLI_ARGS}}']
+  doom:disk:
+    desc: Собрать локальный установочный диск для PekOS из исходников и IWAD владельца
+    cmds: ['{{.PYTHON}} -B tools/doom.py disk {{.CLI_ARGS}}']
+  doom:check:
+    desc: Проверить клавиатуру, таймеры и совпадение кадров Doom на двух хостах
+    cmds: ['{{.PYTHON}} -B tools/doom.py check {{.CLI_ARGS}}']
+  doom:bench:
+    desc: Измерить FPS в Doom на Peka
+    cmds: ['{{.PYTHON}} -B tools/doom.py bench {{.CLI_ARGS}}']
+  test:audio:
+    desc: Проверить синтез музыки и стереовыход на синтетических данных
+    cmds: ['{{.PYTHON}} -B tools/test_audio.py {{.CLI_ARGS}}']
+  test:doom:
+    desc: Собрать linuxdoom-1.10 с тестовой платформой и сверить кадр без игрового WAD
+    cmds: ['{{.PYTHON}} -B tools/test_doom.py {{.CLI_ARGS}}']
+  demo:
+    desc: Собрать C и сравнить кадры с нативным кодом в LuaJIT и VoxelCore
+    cmds: ['{{.PYTHON}} -B tools/toolchain.py demo {{.CLI_ARGS}}']
+  island:
+    desc: Собрать воксельный остров и проверить кадры по нативной сборке
+    cmds: ['{{.PYTHON}} -B tools/toolchain.py island {{.CLI_ARGS}}']
+  firmware:
+    desc: Обновить эталонную программу тестов после сверки трёх кадров
+    cmds: ['{{.PYTHON}} -B tools/toolchain.py firmware']
+  package:
+    desc: Упаковать мод в проверенный ZIP
+    cmds: ['{{.PYTHON}} -B tools/project.py package {{.CLI_ARGS}}']
+  release:list:
+    desc: Показать тег и имя архива мода
+    cmds: ['{{.PYTHON}} -B tools/release.py list {{.CLI_ARGS}}']
+  release:
+    desc: Собрать мод из тега Git
+    cmds: ['{{.PYTHON}} -B tools/release.py build {{.CLI_ARGS}}']
+  release:check:
+    desc: Проверить манифест, контрольные суммы и состав выпуска
+    cmds: ['{{.PYTHON}} -B tools/release.py check {{.CLI_ARGS}}']
+  update:build:
+    desc: Собрать PekOS и Dev из чистого архива Git для проверки
+    cmds: ['{{.PYTHON}} -B tools/updates.py build {{.CLI_ARGS}}']
+  update:site:
+    desc: Собрать и проверить содержимое GitHub Pages по опубликованным подписям
+    cmds: ['{{.PYTHON}} -B tools/updates.py site {{.CLI_ARGS}}']
+  test:update:
+    desc: Проверить обновление в VoxelCore на временном HDD
+    cmds: ['{{.PYTHON}} -B tools/update_tests.py {{.CLI_ARGS}}']
+  check:
+    desc: Проверить VM, встроенную программу и сборку C в обоих окружениях
+    cmds:
+      - task: test
+      - task: headless
+      - task: test:hardware
+      - task: test:cc
+      - task: test:fs
+      - task: test:os
+      - task: test:audio
+      - task: demo
+      - task: island
+      - task: package
+  bench:
+    desc: Измерить скорость на гостевой программе из C
+    cmds: ['{{.PYTHON}} -B tools/benchmark.py {{.CLI_ARGS}}']
+  bench:hardware:
+    desc: Измерить нагрузку от 1 до 16 фоновых ПК в VoxelCore
+    cmds: ['{{.PYTHON}} -B tools/project.py headless --suites background {{.CLI_ARGS}}']

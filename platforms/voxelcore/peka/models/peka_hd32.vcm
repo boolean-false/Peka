@@ -1,0 +1,7 @@
+@box from (-0.25,-0.140625,0.171875) to (0.03125,-0.015625,0.390625) texture "blocks:peka_steel"
+@box from (-0.265625,-0.109375,0.171875) to (-0.25,-0.015625,0.359375) texture "blocks:peka_silver"
+@box from (-0.273438,-0.09375,0.203125) to (-0.265625,-0.03125,0.3125) texture "blocks:peka_bone"
+@box from (-0.275,-0.078125,0.21875) to (-0.271875,-0.0625,0.296875) texture "blocks:peka_edge"
+@box from (-0.171875,-0.09375,0.109375) to (-0.125,-0.03125,0.171875) texture "blocks:peka_wire"
+@box from (-0.15625,-0.171875,0.109375) to (-0.125,-0.09375,0.140625) texture "blocks:peka_red"
+@box from (-0.125,-0.171875,0.109375) to (-0.109375,-0.09375,0.140625) texture "blocks:peka_gold"

@@ -1,0 +1,17 @@
+@box from (0.476562,0.00390625,0.476562) to (0.523438,0.0507812,0.523438) texture "blocks:peka_shadow" {
+  @part tags (top) texture "blocks:peka_wire" region (0,0,1,1)
+}
+@box from (0.4375,0,0.4375) to (0.5625,0.0625,0.5625) texture "blocks:peka_wire"
+@box from (0.453125,0.0625,0.453125) to (0.546875,0.0703125,0.546875) texture "blocks:peka_ocean"
+@box from (1,0.0078125,0.480469) to (1.32812,0.046875,0.519531) texture "blocks:peka_shadow"
+@box from (0.523438,0.00390625,0.476562) to (1,0.0507812,0.523438) texture "blocks:peka_shadow" {
+  @part tags (top) texture "blocks:peka_wire" region (0,0,1,1)
+}
+@box from (-0.328125,0.0078125,0.480469) to (0,0.046875,0.519531) texture "blocks:peka_shadow"
+@box from (0,0.00390625,0.476562) to (0.476562,0.0507812,0.523438) texture "blocks:peka_shadow" {
+  @part tags (top) texture "blocks:peka_wire" region (0,0,1,1)
+}
+@box from (0.480469,0.0078125,1) to (0.519531,0.046875,1.32812) texture "blocks:peka_shadow"
+@box from (0.476562,0.00390625,0.523438) to (0.523438,0.0507812,1) texture "blocks:peka_shadow" {
+  @part tags (top) texture "blocks:peka_wire" region (0,0,1,1)
+}

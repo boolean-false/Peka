@@ -1,0 +1,9 @@
+{
+    "root": {
+        "nodes": [
+            {"name": "hdd"},
+            {"name": "fdd"},
+            {"name": "net"}
+        ]
+    }
+}

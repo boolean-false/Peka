@@ -1,0 +1,44 @@
+{
+  "pekos": {
+    "version": "1.5.0",
+    "commit": "2638de7908af99a559cd962568c9d3e3a241a310",
+    "signature": "815cf6301e763d735193e02110b6028c757350f9806b053c647e1a441277ed8d9754d4b462d9e2b1fe72e222f105fcc45db1f95d9274a9860134933eacabcf0f",
+    "sourceTag": "peka-v1.0.0"
+  },
+  "dev": {
+    "version": "0.7.0",
+    "commit": "2db8394e0fd8a5ee4c42d4ddc991b998bb795a1d",
+    "signature": "65cdadaa686738e24d536d77b8cd168652419c273c11b73d125dbcad0cf521e4763a74a50ee9aade819ff9e94413d0021e2f63b06d0fbda1baf8e64698b18304",
+    "app": {
+      "id": "peka.dev",
+      "title": "Peka Dev",
+      "version": "0.7.0",
+      "channel": "dev",
+      "size": 1103872,
+      "requires": "1.5.0",
+      "notes": "Редактор кода, C, Lua, SDK и примеры",
+      "description": "Редактор кода, C, Lua, SDK и примеры",
+      "icon": "code"
+    },
+    "sourceTag": "peka-v1.0.0"
+  },
+  "catalog": "84b2c66838c8e08ddd5e40898c7149e5d39461eaec03ef2106bda13c47f1c4524952ad761daee88ddc1a6c93b6125128ad06d45644621e6d7899be3b7278df08",
+  "apps": [
+    {
+      "app": {
+        "id": "media.doom",
+        "title": "Doom",
+        "version": "1.0.3",
+        "channel": "doom",
+        "size": 3041792,
+        "requires": "1.5.0",
+        "notes": "У Doom появился собственный значок в PekOS.",
+        "description": "Первый эпизод Doom Shareware 1.9. Нужен ПК с 16 МиБ ОЗУ.",
+        "icon": "joy"
+      },
+      "signature": "5a8ea6ba29698b379bbe16c90084d99d0295de7c9a01d91aaf6faf8f1c36249f9ccfe6c35bd5a2c316bd6cc8b708f061d90ae58e69c3d0c9c180fdfd331bc20c",
+      "source": "1cf72b1320980cc342be6e317e18a3792b779e4f83b2285df97101e98ff53101",
+      "commit": "fa7a20e465155b2cc72f0608a82ac9ad8986547e"
+    }
+  ]
+}

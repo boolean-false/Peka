@@ -1,0 +1,37 @@
+@box from (0.1875,0,0.078125) to (0.3125,0.03125,0.203125) texture "blocks:peka_shadow"
+@box from (0.1875,0,0.78125) to (0.3125,0.03125,0.90625) texture "blocks:peka_shadow"
+@box from (0.6875,0,0.078125) to (0.8125,0.03125,0.203125) texture "blocks:peka_shadow"
+@box from (0.6875,0,0.78125) to (0.8125,0.03125,0.90625) texture "blocks:peka_shadow"
+@box from (0.15625,0.03125,0.03125) to (0.84375,0.078125,0.90625) texture "blocks:peka_steel"
+@box from (0.15625,0.953125,0.03125) to (0.84375,1,0.90625) texture "blocks:peka_ivory" {
+  @part tags (top) texture "blocks:pc_top" region (0,0,1,1)
+}
+@box from (0.15625,0.078125,0.015625) to (0.84375,0.953125,0.0625) texture "blocks:peka_steel" {
+  @part tags (north) texture "blocks:pc_back" region (0,0,1,1)
+}
+@box from (0.15625,0.078125,0.0625) to (0.84375,0.953125,0.90625) texture "blocks:peka_ivory" {
+  @part tags (west) texture "blocks:pc_side" region (0,0,1,1)
+  @part tags (east) texture "blocks:pc_side" region (0,0,1,1)
+}
+@box from (0.15625,0.03125,0.90625) to (0.84375,1,0.9375) texture "blocks:peka_warm"
+@box from (0.15625,0.03125,0.9375) to (0.84375,1,0.984375) texture "blocks:peka_ivory" {
+  @part tags (south) texture "blocks:peka_running" region (0,0,1,1)
+}
+@box from (0.21875,0.6875,0.984375) to (0.78125,0.8125,0.992188) texture "blocks:peka_sand" {
+  @part tags (south) texture "blocks:peka_usb_bay" region (0,0,1,1)
+}
+@box from (0.21875,0.6875,0.992188) to (0.78125,0.695312,0.994531) texture "blocks:peka_stone"
+@box from (0.21875,0.09375,0.984375) to (0.78125,0.113281,1) texture "blocks:peka_ivory"
+@box from (0.21875,0.132812,0.984375) to (0.78125,0.152344,1) texture "blocks:peka_ivory"
+@box from (0.21875,0.171875,0.984375) to (0.78125,0.191406,1) texture "blocks:peka_ivory"
+@box from (0.21875,0.210938,0.984375) to (0.78125,0.230469,1) texture "blocks:peka_ivory"
+@box from (0.21875,0.25,0.984375) to (0.78125,0.269531,1) texture "blocks:peka_ivory"
+@box from (0.520833,0.427083,0.984375) to (0.5625,0.453125,0.989844) texture "blocks:peka_mint"
+@box from (0.677083,0.359375,0.984375) to (0.770833,0.453125,0.985938) texture "blocks:peka_sand" {
+  @part tags (south) texture "blocks:peka_switch" region (0,0,1,1)
+}
+@box from (0.598958,0.380208,0.984375) to (0.651042,0.432292,0.985938) texture "blocks:peka_warm"
+@box from (0.21875,0.539062,0.984375) to (0.78125,0.664062,0.989844) texture "blocks:peka_ivory" {
+  @part tags (south) texture "blocks:peka_loaded" region (0,0,1,1)
+}
+@box from (0.65625,0.554688,0.989844) to (0.734375,0.585938,1) texture "blocks:peka_stone"

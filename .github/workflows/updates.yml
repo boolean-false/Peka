@@ -1,0 +1,158 @@
+name: Обновления PekOS
+run-name: Pages / ${{ inputs.mode }} ${{ inputs.channel }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: check проверяет без публикации, publish повторяет выпуск
+        type: choice
+        required: true
+        default: check
+        options: [check, pekos, dev, both, app, sources, publish]
+      channel:
+        description: Канал только для app (например doom)
+        type: string
+        required: false
+
+concurrency:
+  group: pekos-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CLANG: clang-21
+      LLVM_DIR: /usr/lib/llvm-21/lib/cmake/llvm
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/llvm
+      - name: Собрать пакеты и подготовить манифесты
+        env:
+          MODE: ${{ inputs.mode }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          python3 -B tools/updates.py prepare --mode "$MODE" --channel "$CHANNEL" --folder build/pages
+          cd build/pages
+          {
+            echo "Коммит $GITHUB_SHA"
+            echo '~~~'
+            jq . versions.json
+            jq . requests/catalog.json
+            sha256sum requests/*.json
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: packages
+          path: build/pages
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: requests
+          path: build/pages/requests
+          if-no-files-found: error
+          retention-days: 7
+
+  sign:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    environment: pekos-signing
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: requests
+          path: requests
+      - name: Подписать манифесты Ed25519
+        env:
+          PEKOS_SIGNING_KEY: ${{ secrets.PEKOS_SIGNING_KEY }}
+        run: |
+          node <<'JS'
+          const fs = require('node:fs')
+          const crypto = require('node:crypto')
+          const key = crypto.createPrivateKey(process.env.PEKOS_SIGNING_KEY)
+          if (key.asymmetricKeyType !== 'ed25519') throw Error('Нужен ключ Ed25519')
+          fs.mkdirSync('signed')
+          for (const file of fs.readdirSync('requests')) {
+            if (!/^(catalog|app|pekos|dev)\.json$/.test(file)) throw Error('Неизвестный документ')
+            const message = fs.readFileSync('requests/' + file)
+            if (message.length > 16384) throw Error('Слишком большой манифест')
+            JSON.parse(message)
+            fs.writeFileSync('signed/' + file.replace('.json', '.sig'), crypto.sign(null, message, key))
+          }
+          JS
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: signatures
+          path: signed
+          if-no-files-found: error
+          retention-days: 7
+
+  verify:
+    needs: sign
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: packages
+          path: build/pages
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: signatures
+          path: build/pages/signed
+      - name: Проверить подписи и собрать сайт
+        env:
+          MODE: ${{ inputs.mode }}
+        run: python3 -B tools/updates.py finish --mode "$MODE" --folder build/pages --output "$RUNNER_TEMP/pages"
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        if: inputs.mode != 'check'
+        with:
+          path: ${{ runner.temp }}/pages
+      - name: Сохранить версии в main
+        if: inputs.mode != 'check'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          if ! git diff --quiet -- distribution/versions.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Обновить подписи Pages ($MODE)" -- distribution/versions.json
+            gh auth setup-git
+            git push origin HEAD:main
+          fi
+
+  publish:
+    if: inputs.mode != 'check'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inventory size="536,401" color="#222421f3">
+    <label pos="13,8" color="#f4f3eeff" interactive="false">Системный блок</label>
+    <label id="state" pos="148,8" size="375,22" align="right" color="#c0c1b6ff" interactive="false"/>
+    <container id="slots" pos="7,39" size="522,73" color="#00000000"/>
+    <button id="cover" pos="12,121" size="140,30" color="#50534fff" hover-color="#717368ff"
+        tooltip="Боковая крышка" onclick="toggle_cover()"/>
+    <button id="background" pos="158,121" size="148,30" color="#404a49ff" hover-color="#536462ff"
+        tooltip="Работа в фоне" onclick="change_background()">Фон   Обычный</button>
+    <button id="off" pos="312,121" size="105,30" color="#565852ff" hover-color="#78605aff"
+        tooltip="Завершить работу" onclick="power_off()">Выключить</button>
+    <button id="start" pos="423,121" size="101,30" color="#425d52ff" hover-color="#567568ff" onclick="power_on()"/>
+    <container pos="11,162" size="514,1" color="#ffffff28" interactive="false"/>
+    <slots-grid pos="6,173" rows="3" start-index="10" count="30" sharefunc="quick_install"/>
+    <slots-grid pos="6,337" rows="1" count="10" sharefunc="quick_install"/>
+</inventory>

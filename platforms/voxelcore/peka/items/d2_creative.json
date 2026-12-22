@@ -1,0 +1,7 @@
+{
+    "icon-type": "sprite",
+    "icon": "items:d2_creative",
+    "description": "Даёт программам этого ПК доступ к игровому миру",
+    "model-name": "peka_creative_hand",
+    "stack-size": 1
+}

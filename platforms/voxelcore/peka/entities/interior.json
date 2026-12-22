@@ -1,0 +1,13 @@
+{
+    "components": [],
+    "skeleton-name": "peka:interior",
+    "hitbox": [
+        0.05,
+        0.05,
+        0.05
+    ],
+    "body-type": "static",
+    "save": false,
+    "blocking": false,
+    "solid": false
+}

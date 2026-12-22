@@ -11,7 +11,7 @@
 static int target(d2_drive *d) {
     char v[24];
     if (d2_disk_info(C,d) || !d->mounted || !d->boot || !installed_version(v)) return UP_DISK;
-    if (strcmp(v,PEK_VERSION)) return UP_REBOOT;
+    if (strcmp(v,PEK_VERSION) || !running_version_matches(v)) return UP_REBOOT;
     return d->writable?0:FS_RO;
 }
 
@@ -254,6 +254,9 @@ int app_online(UpdateInfo *u,int accept) {
 
 int app_command(UpdateInfo *u,char *args) {
     u->app=1;
+    char installed[24];
+    const char *version=installed_version(installed);
+    if (version && !running_version_matches(version)) return UP_REBOOT;
     if (!strncmp(args,"--install ",10)) {
         char *name=args+10;
         int n=strlen(name);

@@ -12,6 +12,12 @@ typedef struct {
     char stock[1024];
 } Package;
 
+int running_version_matches(const char *version) {
+    char running[24]={0};
+    int rc=d2_request(D2_OS_VERSION,0,0,0,running,0,sizeof(running));
+    return !rc && memchr(running,0,sizeof(running)) && !strcmp(running,version);
+}
+
 int version_number(const char *s) {
     int number=0;
     for (int i=0;i<3;i++) {

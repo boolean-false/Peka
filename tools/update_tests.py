@@ -80,6 +80,13 @@ def fixture(folder, key, url, apps=False):
     overrides = {"sys/init.d2": init, "bin/update.d2": program}
     if apps:
         del overrides["sys/init.d2"]
+    else:
+        kernel = next(a for a in system.programs() if a.name == "kernel")
+        shutil.copyfile(src / "process.c", folder / "process.c")
+        modules = [folder / p.name if p.name == "process.c" else p for p in kernel.modules]
+        overrides["sys/kernel.d2"] = cc(str(folder / "kernel"), *modules,
+                                      ram=kernel.ram, stack=kernel.stack,
+                                      headers=[folder / "version.h"], flags=(*kernel.flags, "-I", str(src)))
     base = [(n, overrides.get(n, p)) for n, p in files if n not in ("setup.d2", "readme.txt", "autoexec.bat")]
     disk = folder / "hdd.img"
     volume(disk, medium="hdd32", files=base, tools=tools[1:], managed=managed,

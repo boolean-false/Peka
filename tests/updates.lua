@@ -321,7 +321,8 @@ return function(n,m,k,view,prompt,wait)
     end
     update()
     prompt(pc,"установлена. Перезагрузите")
-    if live then command("update --check","Установлена последняя версия") end
+    command("update --check","Сначала перезагрузите ПК")
+    command("install dev","Сначала перезагрузите ПК")
     pc:input("reboot\r")
     restart(n.key)
     command("type home/docs.txt","document-204")

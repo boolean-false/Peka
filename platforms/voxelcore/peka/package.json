@@ -1,7 +1,7 @@
 {
     "id": "peka",
     "title": "Peka",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "creator": "Dagger",
     "description": "Программируемый компьютер на базе D2IR"
 }

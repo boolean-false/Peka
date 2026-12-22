@@ -4,6 +4,7 @@
 #include <d2_app.h>
 #include <d2_usb.h>
 #include "bundle.h"
+#include "version.h"
 #include <d2_batch.h>
 #include <fcntl.h>
 #include <sys/stat.h>
@@ -522,9 +523,10 @@ static int dispatch(Process *p,d2_mailbox *mail,unsigned *reply) {
     }
     if (op==D2_POST || op==D2_RECEIVE) return channel(p,mail,reply);
     if (op==D2_BOOT_DRIVE) return boot_drive;
+    if (op==D2_OS_VERSION) return send_data(mail,reply,PEK_VERSION,sizeof(PEK_VERSION));
     if (op==D2_POWER) {
         if (p->background || p->id!=focus) return FS_RO;
-        if (!p->shell && !(p->installer && (fd==D2_POWER_BUTTON || fd==D2_POWER_OFF))) return FS_RO;
+        if (!p->shell && !(p->installer && (fd==D2_POWER_BUTTON || fd==D2_POWER_OFF || fd==D2_RESTART))) return FS_RO;
         if (fd==D2_POWER_BUTTON) return d2_sys(D2_MACHINE_POWER,D2_POWER_BUTTON);
         if (fd!=D2_POWER_OFF && fd!=D2_RESTART) return FS_INVALID;
         for (int i=0;i<D2_TASKS;i++) if (procs[i].id) {

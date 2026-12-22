@@ -140,14 +140,17 @@ return function(box,pid,shoot,app,test,frames)
         local state=screen(machine)
         return installer(machine)=="done" or state:find("C:/>",1,true)
     end)
-    if installer(pc)=="done" then test.press("enter") end
-    text("C:/>")
+    assert(installer(pc)=="done")
     assert(inventory.get_data(box.inv,6,"peka:medium"))
+    local previous=pc
+    click(438,319)
+    wait("Перезагрузка установщика",function(machine) return machine~=previous and machine.bios and machine.bus end,12)
+    panel=env("display").document
     test.click(panel.cabinet)
     frames(2)
     local ui=env("case")
     test.click(ui.document.part9,{button="right"})
-    assert(pc.bus:bootDevice()==-4)
+    assert(not case.get(x,y,z).parts[9],"Установочная дискета осталась в приводе")
     ui.power_off()
     wait("Штатное выключение после установки",function() return not terminal.powered(box) end)
     pc=nil

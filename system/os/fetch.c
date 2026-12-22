@@ -323,7 +323,7 @@ int update_online(UpdateInfo *info,int check_only) {
     char installed[24];
     if (d2_disk_info(C,&disk) || !disk.mounted || !disk.boot ||
         !installed_version(installed) || bundle_version(installed)<0) return UP_DISK;
-    if (strcmp(installed,PEK_VERSION)) return UP_REBOOT;
+    if (strcmp(installed,PEK_VERSION) || !running_version_matches(installed)) return UP_REBOOT;
     int machine=d2_machine_version();
     if (machine<0) return UP_MACHINE;
     if (!has_crypto()) return UP_CRYPTO;

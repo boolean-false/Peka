@@ -54,7 +54,7 @@ static void draw(int step,int err) {
         label(125,228,err?"Не удалось записать систему":clean?"Установка завершена":
               repair?"Система восстановлена":"Обновление завершено",err?22:INK,392,0);
         label(125,253,err?problem(err):"Извлеките диск A и перезапустите компьютер.",SLATE,392,0);
-        button(360,BUTTONS,156,"Рестарт",1);
+        button(360,BUTTONS,156,err?"Закрыть":"Перезагрузить",1);
     }
     flip();
 }
@@ -85,7 +85,7 @@ static int choice(int step) {
             } else if (step==CONFIRM) {
                 if (inside(e.x,e.y,124,BUTTONS,194,21)) return 1;
                 if (inside(e.x,e.y,409,BUTTONS,107,21)) return 0;
-            } else if (inside(e.x,e.y,360,BUTTONS,156,21)) return 0;
+            } else if (inside(e.x,e.y,360,BUTTONS,156,21)) return step==COMPLETE;
         }
         int k=d2_getkey();
         if (k==27 || d2_command_key(k)=='n') return 0;
@@ -99,7 +99,7 @@ static int choice(int step) {
                 }
             }
         } else if (step!=CONFIRM) {
-            if (k==13) return 0;
+            if (k==13) return step==COMPLETE;
         } else if (d2_yes(k)) return 1;
         if (k<=0) d2_sleep_ms(12);
     }
@@ -131,6 +131,12 @@ int main(void) {
     draw(COPY,0);
     int err=install_system(&src,&hdd,mode);
     draw(err?FAILED:COMPLETE,err);
-    choice(err?FAILED:COMPLETE);
+    if (choice(err?FAILED:COMPLETE) && !err) {
+        err=d2_request(D2_POWER,D2_RESTART,0,0,NULL,0,0);
+        if (err<0) {
+            draw(FAILED,err);
+            choice(FAILED);
+        }
+    }
     return !err;
 }

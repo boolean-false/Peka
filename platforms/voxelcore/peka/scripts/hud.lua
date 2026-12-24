@@ -1,7 +1,7 @@
-local terminal=require("peka:terminal")
+local terminal = require("peka:terminal")
 
-local front=require("peka:front")
-local bezel=require("peka:bezel")
+local front = require("peka:front")
+local bezel = require("peka:bezel")
 
 function on_hud_open()
     require("peka:creative").hud()

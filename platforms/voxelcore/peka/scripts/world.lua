@@ -1,6 +1,6 @@
-local terminal=require("peka:terminal")
-local usb=require("peka:usb_api")
-local creative=require("peka:creative")
+local terminal = require("peka:terminal")
+local usb = require("peka:usb_api")
+local creative = require("peka:creative")
 assert(usb.register(creative.device))
 
 function on_world_tick()
